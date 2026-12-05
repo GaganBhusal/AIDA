@@ -1,0 +1,61 @@
+name: squeezeformer_track1
+task: track1
+
+data:
+  data_dir: aida-2026-nsl-semifinal
+  feature_mode: kinematic_80
+  max_seq_len: 256
+  canonical_len: 0
+  scrub_signer_biometrics: true
+  canonicalize_chirality: false
+  n_folds: 5
+  split_strategy: kfold
+  num_workers: 0
+
+aug:
+  enabled: true
+  random_mirror_prob: 0.0
+  temporal_warp_prob: 0.7
+  min_warp_len: 32
+  max_warp_len: 256
+  speed_perturb_range: 0.20
+  finger_dropout_prob: 0.35
+  max_dropped_fingers: 2
+  face_mask_prob: 0.2
+  part_cutmix_prob: 0.0
+  affine_jitter_prob: 0.5
+  max_rot_deg: 8.0
+  scale_jitter_range: 0.10
+  resting_hand_drop_prob: 0.35
+
+model:
+  backbone: squeezeformer
+  d_model: 192
+  num_stages: 4
+  kernel_size: 17
+  num_heads: 8
+  drop_path: 0.1
+  dropout: 0.2
+  decoder_layers: 2
+  vocab_size: 192
+  lambda_ctc: 0.3
+  max_decode_len: 48
+  bidirectional_conv: false
+  signer_adv_weight: 0.2
+  consistency_weight: 0.3
+
+train:
+  seed: 42
+  epochs: 200
+  batch_size: 8
+  lr: 0.002
+  weight_decay: 0.01
+  warmup_epochs: 10
+  grad_clip: 1.0
+  use_amp: true
+  awp_enabled: true
+  awp_start_epoch: 130
+  awp_lr: 0.00005
+  awp_eps: 0.01
+  ema_decay: 0.99
+  output_dir: outputs

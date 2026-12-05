@@ -1,0 +1,44 @@
+{
+  "experiment": "transformer_track2",
+  "backbone": "transformer",
+  "feature_mode": "kinematic_80",
+  "split_strategy": "multishot_cv",
+  "oof_metrics": {
+    "accuracy": 0.20454545454545456,
+    "macro_f1": 0.12037037037037036,
+    "precision": 0.11805555555555555,
+    "recall": 0.125,
+    "t2_score": 0.15404040404040403,
+    "per_signer_accuracy": {
+      "signer_4f84b1": 0.0,
+      "signer_4fded4": 0.0,
+      "signer_5edeea": 0.2,
+      "signer_e40063": 0.0,
+      "signer_e46da6": 0.3333333333333333
+    },
+    "min_signer_score": 0.0,
+    "cross_signer_accuracy": 0.12,
+    "cross_signer_count": 25
+  },
+  "folds": [
+    {
+      "fold": 0,
+      "best_t2_score": 0.15404040404040403,
+      "metrics": {
+        "accuracy": 0.20454545454545456,
+        "macro_f1": 0.12037037037037036,
+        "precision": 0.11805555555555555,
+        "recall": 0.125,
+        "t2_score": 0.15404040404040403,
+        "per_signer_accuracy": {
+          "signer_4f84b1": 0.0,
+          "signer_4fded4": 0.0,
+          "signer_5edeea": 0.2,
+          "signer_e40063": 0.0,
+          "signer_e46da6": 0.3333333333333333
+        },
+        "min_signer_score": 0.0
+      }
+    }
+  ]
+}

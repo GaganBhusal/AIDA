@@ -1,0 +1,44 @@
+{
+  "experiment": "squeezeformer_track2",
+  "backbone": "squeezeformer",
+  "feature_mode": "kinematic_80",
+  "split_strategy": "multishot_cv",
+  "oof_metrics": {
+    "accuracy": 0.20454545454545456,
+    "macro_f1": 0.1232876712328767,
+    "precision": 0.1232876712328767,
+    "recall": 0.1232876712328767,
+    "t2_score": 0.15579078455790785,
+    "per_signer_accuracy": {
+      "signer_4f84b1": 0.0,
+      "signer_4fded4": 0.0,
+      "signer_5edeea": 0.23333333333333334,
+      "signer_e40063": 0.0,
+      "signer_e46da6": 0.2222222222222222
+    },
+    "min_signer_score": 0.0,
+    "cross_signer_accuracy": 0.08,
+    "cross_signer_count": 25
+  },
+  "folds": [
+    {
+      "fold": 0,
+      "best_t2_score": 0.15579078455790785,
+      "metrics": {
+        "accuracy": 0.20454545454545456,
+        "macro_f1": 0.1232876712328767,
+        "precision": 0.1232876712328767,
+        "recall": 0.1232876712328767,
+        "t2_score": 0.15579078455790785,
+        "per_signer_accuracy": {
+          "signer_4f84b1": 0.0,
+          "signer_4fded4": 0.0,
+          "signer_5edeea": 0.23333333333333334,
+          "signer_e40063": 0.0,
+          "signer_e46da6": 0.2222222222222222
+        },
+        "min_signer_score": 0.0
+      }
+    }
+  ]
+}
