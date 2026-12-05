@@ -1,0 +1,330 @@
+<mxfile host="app.diagrams.net" modified="2026-11-18T13:25:00.000Z" agent="Antigravity" version="24.7.17" type="device">
+  <diagram id="methodology-architecture" name="1. Methodology Architecture">
+    <mxGraphModel dx="1600" dy="950" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="950" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- HEADER BANNER -->
+        <mxCell id="hdr" value="&lt;b style=&quot;font-size:18px;&quot;&gt;AIDA 2026 — Hybrid 1D-CNN &amp;amp; Squeezeformer-Decoder Over Kinematics-Filtered Landmarks for NSL&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:12px;color:#CBD5E1;&quot;&gt;Team 32Bit · Gagan Bhusal &amp;amp; Anuska Bashyal · IOE Pulchowk Campus, Tribhuvan University · Unified Architecture for Track 1 &amp;amp; Track 2&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0F172A;strokeColor=#0F172A;fontColor=#FFFFFF;align=center;verticalAlign=middle;arcSize=12;" vertex="1" parent="1">
+          <mxGeometry x="30" y="18" width="1540" height="66" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== STAGE 1: SENSING & FILTERING ==================== -->
+        <mxCell id="s1_bg" value="&lt;b&gt;STAGE 1: SENSING &amp;amp; ANATOMICAL FILTERING&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#3B82F6;strokeWidth=2;fontColor=#1D4ED8;fontSize=12;verticalAlign=top;spacingTop=8;arcSize=4;" vertex="1" parent="1">
+          <mxGeometry x="30" y="102" width="260" height="562" as="geometry" />
+        </mxCell>
+
+        <mxCell id="s1_video" value="&lt;b&gt;Raw NSL Video / Webcam&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px;&quot;&gt;RGB Frame Sequence&lt;br&gt;t = 1, 2, ..., T&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#2563EB;strokeWidth=1.5;fontColor=#0F172A;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="48" y="142" width="224" height="66" as="geometry" />
+        </mxCell>
+
+        <mxCell id="s1_mp" value="&lt;b&gt;MediaPipe Holistic&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px;&quot;&gt;Extracts 543 3D Landmarks&lt;br&gt;(468 Face · 42 Hands · 33 Pose)&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#2563EB;strokeWidth=1.5;fontColor=#0F172A;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="48" y="236" width="224" height="74" as="geometry" />
+        </mxCell>
+
+        <mxCell id="s1_80" value="&lt;b&gt;80-Point Anatomical Filter&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px;color:#1E3A8A;&quot;&gt;P&lt;sub&gt;t&lt;/sub&gt; ∈ R&lt;sup&gt;80×3&lt;/sup&gt;&lt;/font&gt;&lt;hr style=&quot;border:0;border-top:1px solid #93C5FD;margin:4px 0;&quot;&gt;&lt;div style=&quot;text-align:left;font-size:11px;padding-left:8px;&quot;&gt;• &lt;b&gt;42 Hands:&lt;/b&gt; 21 Left + 21 Right&lt;br&gt;• &lt;b&gt;20 Lips:&lt;/b&gt; Inner &amp;amp; outer mouthing&lt;br&gt;• &lt;b&gt;10 Face:&lt;/b&gt; Eyes, brows &amp;amp; nose&lt;br&gt;• &lt;b&gt;8 Pose:&lt;/b&gt; Shoulders, elbows, wrists, hips&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#1D4ED8;strokeWidth=2;fontColor=#0F172A;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="48" y="340" width="224" height="162" as="geometry" />
+        </mxCell>
+
+        <mxCell id="s1_note" value="&lt;b&gt;Why Skeletons + 80 Pts?&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px;&quot;&gt;Blind to background, clothes &amp;amp; lighting. Drops 463 noisy dots to prevent overfitting on scarce NSL data &amp;amp; boost speed.&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#60A5FA;dashed=1;fontColor=#1E3A8A;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="48" y="528" width="224" height="114" as="geometry" />
+        </mxCell>
+
+        <!-- Stage 1 Internal Edges -->
+        <mxCell id="e_s1_1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#2563EB;strokeWidth=1.8;endArrow=block;endFill=1;" edge="1" parent="1" source="s1_video" target="s1_mp">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_s1_2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#2563EB;strokeWidth=1.8;endArrow=block;endFill=1;" edge="1" parent="1" source="s1_mp" target="s1_80">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== STAGE 2: PREPROCESSING & KINEMATICS ==================== -->
+        <mxCell id="s2_bg" value="&lt;b&gt;STAGE 2: PREPROCESSING &amp;amp; KINEMATICS&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F0FDFA;strokeColor=#14B8A6;strokeWidth=2;fontColor=#0F766E;fontSize=12;verticalAlign=top;spacingTop=8;arcSize=4;" vertex="1" parent="1">
+          <mxGeometry x="320" y="102" width="280" height="562" as="geometry" />
+        </mxCell>
+
+        <mxCell id="s2_norm" value="&lt;b&gt;Invariance Preprocessing&lt;/b&gt;&lt;hr style=&quot;border:0;border-top:1px solid #99F6E4;margin:4px 0;&quot;&gt;&lt;div style=&quot;text-align:left;font-size:11px;padding-left:8px;&quot;&gt;1. &lt;b&gt;Linear NaN Interp:&lt;/b&gt; Fixes fast motion blur&lt;br&gt;2. &lt;b&gt;Mid-Shoulder Center:&lt;/b&gt; Position invariant&lt;br&gt;3. &lt;b&gt;Inter-Shoulder Scale:&lt;/b&gt; Distance invariant&lt;br&gt;4. &lt;b&gt;Hand Mirroring:&lt;/b&gt; Unifies L/R chirality&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#0D9488;strokeWidth=1.5;fontColor=#0F172A;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="338" y="142" width="244" height="126" as="geometry" />
+        </mxCell>
+
+        <mxCell id="s2_kin" value="&lt;b&gt;Composite Kinematic Vector X&lt;sub&gt;t&lt;/sub&gt;&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px;color:#0F766E;&quot;&gt;830 Features / Frame&lt;/font&gt;&lt;hr style=&quot;border:0;border-top:1px solid #99F6E4;margin:4px 0;&quot;&gt;&lt;div style=&quot;text-align:left;font-size:11px;padding-left:8px;&quot;&gt;• &lt;b&gt;P̃&lt;sub&gt;t&lt;/sub&gt;:&lt;/b&gt; Normalized 3D coords (240-d)&lt;br&gt;• &lt;b&gt;ΔP̃&lt;sub&gt;t&lt;/sub&gt;:&lt;/b&gt; 1st-order velocity (240-d)&lt;br&gt;• &lt;b&gt;Δ²P̃&lt;sub&gt;t&lt;/sub&gt;:&lt;/b&gt; 2nd-order accel. (240-d)&lt;br&gt;• &lt;b&gt;||ΔP̃&lt;sub&gt;t&lt;/sub&gt;||₂:&lt;/b&gt; Speed magnitude (80-d)&lt;br&gt;• &lt;b&gt;D&lt;sub&gt;hand-lip&lt;/sub&gt;:&lt;/b&gt; Fingertip–face dists (30-d)&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#0F766E;strokeWidth=2;fontColor=#0F172A;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="338" y="296" width="244" height="168" as="geometry" />
+        </mxCell>
+
+        <mxCell id="s2_proj" value="&lt;b&gt;Per-Frame Feature Projection&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px;&quot;&gt;Linear(830 → 192) + MaskedBN + Swish&lt;br&gt;Output: E ∈ R&lt;sup&gt;T×192&lt;/sup&gt;&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#CCFBF1;strokeColor=#0D9488;strokeWidth=1.5;fontColor=#0F172A;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="338" y="492" width="244" height="72" as="geometry" />
+        </mxCell>
+
+        <mxCell id="s2_note" value="&lt;font style=&quot;font-size:11px;&quot;&gt;&lt;b&gt;Explicit Motion Dynamics:&lt;/b&gt; Captures wrist flicks, sudden stops &amp;amp; hand-to-face contact directly.&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#CCFBF1;strokeColor=#2DD4BF;dashed=1;fontColor=#115E59;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="338" y="584" width="244" height="58" as="geometry" />
+        </mxCell>
+
+        <!-- Stage 2 Internal Edges -->
+        <mxCell id="e_s2_1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#0D9488;strokeWidth=1.8;endArrow=block;endFill=1;" edge="1" parent="1" source="s2_norm" target="s2_kin">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_s2_2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#0D9488;strokeWidth=1.8;endArrow=block;endFill=1;" edge="1" parent="1" source="s2_kin" target="s2_proj">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== STAGE 3: HYBRID BACKBONE ==================== -->
+        <mxCell id="s3_bg" value="&lt;b&gt;STAGE 3: SHARED TEMPORAL BACKBONE&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EEF2FF;strokeColor=#6366F1;strokeWidth=2;fontColor=#4338CA;fontSize=12;verticalAlign=top;spacingTop=8;arcSize=4;" vertex="1" parent="1">
+          <mxGeometry x="630" y="102" width="330" height="562" as="geometry" />
+        </mxCell>
+
+        <mxCell id="s3_stem" value="&lt;b&gt;Causal Depthwise 1D-CNN Stem&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px;&quot;&gt;Temporal tokenizer over adjacent frames&lt;br&gt;(Left-padded: zero future frame leakage)&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#4F46E5;strokeWidth=1.5;fontColor=#0F172A;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="650" y="142" width="290" height="70" as="geometry" />
+        </mxCell>
+
+        <mxCell id="s3_sq1" value="&lt;b&gt;Squeezeformer Encoder — Stages 1 &amp;amp; 2&lt;/b&gt;&lt;hr style=&quot;border:0;border-top:1px solid #C7D2FE;margin:4px 0;&quot;&gt;&lt;div style=&quot;text-align:left;font-size:11px;padding-left:8px;&quot;&gt;• &lt;b&gt;Local Conv:&lt;/b&gt; Causal Depthwise Sep. Conv1D (k = 17)&lt;br&gt;• &lt;b&gt;Global Attn:&lt;/b&gt; 8-Head Relative-Positional MHSA&lt;br&gt;• &lt;b&gt;Norm &amp;amp; Act:&lt;/b&gt; BatchNorm + Swish + DropPath (0.2)&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#4338CA;strokeWidth=2;fontColor=#0F172A;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="650" y="238" width="290" height="118" as="geometry" />
+        </mxCell>
+
+        <mxCell id="s3_ds" value="&lt;b&gt;Mid-Network Temporal Downsampling (2×)&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px;&quot;&gt;Sequence Length T → T/2 (Halves FLOPs &amp;amp; Latency)&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E0E7FF;strokeColor=#4F46E5;strokeWidth=1.5;fontColor=#1E1B4B;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="650" y="382" width="290" height="58" as="geometry" />
+        </mxCell>
+
+        <mxCell id="s3_sq2" value="&lt;b&gt;Squeezeformer Encoder — Stages 3 &amp;amp; 4&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px;&quot;&gt;Captures phrase-level co-articulation &amp;amp; grammar&lt;br&gt;&lt;b&gt;Shared Latent States:&lt;/b&gt; H ∈ R&lt;sup&gt;(T/2)×192&lt;/sup&gt;&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#4338CA;strokeWidth=2;fontColor=#0F172A;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="650" y="466" width="290" height="98" as="geometry" />
+        </mxCell>
+
+        <mxCell id="s3_lat" value="&lt;b&gt;Real-Time Edge Target:&lt;/b&gt; Export via ONNX / TFLite&lt;br&gt;&lt;font style=&quot;font-size:11px;&quot;&gt;Per-frame CPU inference latency &lt;b&gt;&amp;lt; 25 ms/frame&lt;/b&gt; (40+ FPS)&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E0E7FF;strokeColor=#818CF8;dashed=1;fontColor=#312E81;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="650" y="584" width="290" height="58" as="geometry" />
+        </mxCell>
+
+        <!-- Stage 3 Internal Edges -->
+        <mxCell id="e_s3_1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#4F46E5;strokeWidth=1.8;endArrow=block;endFill=1;" edge="1" parent="1" source="s3_stem" target="s3_sq1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_s3_2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#4F46E5;strokeWidth=1.8;endArrow=block;endFill=1;" edge="1" parent="1" source="s3_sq1" target="s3_ds">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_s3_3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#4F46E5;strokeWidth=1.8;endArrow=block;endFill=1;" edge="1" parent="1" source="s3_ds" target="s3_sq2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== STAGE 4: DUAL TASK HEADS ==================== -->
+        <mxCell id="s4_bg" value="&lt;b&gt;STAGE 4: DUAL AIDA COMPETITION TRACK HEADS&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#64748B;strokeWidth=2;fontColor=#334155;fontSize=12;verticalAlign=top;spacingTop=8;arcSize=4;" vertex="1" parent="1">
+          <mxGeometry x="990" y="102" width="580" height="562" as="geometry" />
+        </mxCell>
+
+        <!-- TRACK 2 SUB-PANEL -->
+        <mxCell id="t2_bg" value="&lt;b&gt;TRACK 2: ISOLATED SIGN RECOGNITION (WORD-LEVEL)&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFBEB;strokeColor=#F59E0B;strokeWidth=2;fontColor=#B45309;fontSize=12;verticalAlign=top;spacingTop=6;arcSize=6;" vertex="1" parent="1">
+          <mxGeometry x="1010" y="142" width="540" height="236" as="geometry" />
+        </mxCell>
+
+        <mxCell id="t2_gap" value="&lt;b&gt;Masked Global&lt;br&gt;Avg Pooling&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px;&quot;&gt;(T/2 × 192 → 192)&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#D97706;strokeWidth=1.5;fontColor=#0F172A;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1026" y="182" width="146" height="68" as="geometry" />
+        </mxCell>
+
+        <mxCell id="t2_cls" value="&lt;b&gt;Dropout (p = 0.5)&lt;br&gt;+ Linear Head&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px;&quot;&gt;192 → N Classes&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#D97706;strokeWidth=1.5;fontColor=#0F172A;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1202" y="182" width="150" height="68" as="geometry" />
+        </mxCell>
+
+        <mxCell id="t2_out" value="&lt;b&gt;Predicted NSL Word&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px;color:#166534;&quot;&gt;e.g. नमस्ते (Namaste)&lt;br&gt;पानी (Water)&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DCFCE7;strokeColor=#16A34A;strokeWidth=2;fontColor=#0F172A;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1382" y="182" width="152" height="68" as="geometry" />
+        </mxCell>
+
+        <mxCell id="t2_loss" value="&lt;b&gt;Training Loss:&lt;/b&gt; Cross-Entropy with Label Smoothing (ε = 0.2)&lt;br&gt;&lt;b&gt;Metrics:&lt;/b&gt; Top-1 Accuracy · Precision · Recall · Macro-F1 · Min-Signer Score" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#F59E0B;dashed=1;fontColor=#78350F;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1026" y="274" width="508" height="84" as="geometry" />
+        </mxCell>
+
+        <!-- Track 2 Edges -->
+        <mxCell id="e_t2_1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#D97706;strokeWidth=1.8;endArrow=block;endFill=1;" edge="1" parent="1" source="t2_gap" target="t2_cls">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_t2_2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#16A34A;strokeWidth=1.8;endArrow=block;endFill=1;" edge="1" parent="1" source="t2_cls" target="t2_out">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- TRACK 1 SUB-PANEL -->
+        <mxCell id="t1_bg" value="&lt;b&gt;TRACK 1: CONTINUOUS SIGN LANGUAGE TRANSLATION (SEQ2SEQ)&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FAF5FF;strokeColor=#9333EA;strokeWidth=2;fontColor=#6B21A8;fontSize=12;verticalAlign=top;spacingTop=6;arcSize=6;" vertex="1" parent="1">
+          <mxGeometry x="1010" y="398" width="540" height="246" as="geometry" />
+        </mxCell>
+
+        <mxCell id="t1_ctc" value="&lt;b&gt;Auxiliary CTC Head&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px;&quot;&gt;Linear(192 → Vocab+Blank)&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#9333EA;strokeWidth=1.5;fontColor=#0F172A;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1026" y="438" width="228" height="54" as="geometry" />
+        </mxCell>
+
+        <mxCell id="t1_align" value="&lt;b&gt;Monotonic Alignment Coach&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px;&quot;&gt;Prevents skipped/repeated words&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F3E8FF;strokeColor=#A855F7;strokeWidth=1.5;fontColor=#581C87;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1288" y="438" width="246" height="54" as="geometry" />
+        </mxCell>
+
+        <mxCell id="t1_dec" value="&lt;b&gt;2-Layer Causal Transformer Decoder&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px;&quot;&gt;Cross-Attn to H · Predicts BPE Tokens&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#7E22CE;strokeWidth=2;fontColor=#0F172A;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1026" y="506" width="228" height="62" as="geometry" />
+        </mxCell>
+
+        <mxCell id="t1_out" value="&lt;b&gt;Nepali Devanagari Text&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px;color:#166534;&quot;&gt;e.g. म घर जान्छु&lt;/font&gt;&lt;br&gt;&lt;font style=&quot;font-size:10px;&quot;&gt;(Greedy / Beam Search Decode)&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DCFCE7;strokeColor=#16A34A;strokeWidth=2;fontColor=#0F172A;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1288" y="506" width="246" height="62" as="geometry" />
+        </mxCell>
+
+        <mxCell id="t1_loss" value="&lt;b&gt;Joint Loss:&lt;/b&gt; L&lt;sub&gt;total&lt;/sub&gt; = L&lt;sub&gt;CE&lt;/sub&gt; + 0.3 · L&lt;sub&gt;CTC&lt;/sub&gt; (BPE Devanagari)&amp;nbsp;&amp;nbsp;|&amp;nbsp;&amp;nbsp;&lt;b&gt;Metrics:&lt;/b&gt; BLEU-4 · ROUGE-L · chrF++ · Min-Signer" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F3E8FF;strokeColor=#9333EA;dashed=1;fontColor=#581C87;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1026" y="582" width="508" height="46" as="geometry" />
+        </mxCell>
+
+        <!-- Track 1 Edges -->
+        <mxCell id="e_t1_1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#9333EA;strokeWidth=1.8;endArrow=block;endFill=1;" edge="1" parent="1" source="t1_ctc" target="t1_align">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_t1_2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#16A34A;strokeWidth=1.8;endArrow=block;endFill=1;" edge="1" parent="1" source="t1_dec" target="t1_out">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== CROSS-STAGE MAIN FLOW ARROWS ==================== -->
+        <mxCell id="e_1_to_2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#0F172A;strokeWidth=2.2;endArrow=block;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="s1_80" target="s2_norm">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_2_to_3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#0F172A;strokeWidth=2.2;endArrow=block;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="s2_proj" target="s3_stem">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_3_to_t2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#D97706;strokeWidth=2.2;endArrow=block;endFill=1;exitX=1;exitY=0.3;entryX=0;entryY=0.5;" edge="1" parent="1" source="s3_sq2" target="t2_gap">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_3_to_t1_ctc" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#9333EA;strokeWidth=2;endArrow=block;endFill=1;exitX=1;exitY=0.55;entryX=0;entryY=0.5;" edge="1" parent="1" source="s3_sq2" target="t1_ctc">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_3_to_t1_dec" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#7E22CE;strokeWidth=2.2;endArrow=block;endFill=1;exitX=1;exitY=0.75;entryX=0;entryY=0.5;" edge="1" parent="1" source="s3_sq2" target="t1_dec">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== STAGE 5A: REGULARIZATION STACK ==================== -->
+        <mxCell id="s5a_bg" value="&lt;b&gt;DATA SCARCITY REGULARIZATION STACK (ANTI-SIGNER-OVERFITTING)&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF1F2;strokeColor=#E11D48;strokeWidth=2;fontColor=#BE123C;fontSize=12;verticalAlign=top;spacingTop=8;arcSize=4;" vertex="1" parent="1">
+          <mxGeometry x="30" y="688" width="755" height="236" as="geometry" />
+        </mxCell>
+
+        <mxCell id="reg1" value="&lt;b&gt;1. Dominant-Hand Mirroring&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px;&quot;&gt;Horizontally flips left-handed signers to unify chirality&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#FB7185;strokeWidth=1.5;fontColor=#0F172A;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="48" y="730" width="228" height="78" as="geometry" />
+        </mxCell>
+        <mxCell id="reg2" value="&lt;b&gt;2. Temporal Windowed Warping&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px;&quot;&gt;Resamples T ∈ [32, 96] with ±20% speed perturbation&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#FB7185;strokeWidth=1.5;fontColor=#0F172A;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="293" y="730" width="228" height="78" as="geometry" />
+        </mxCell>
+        <mxCell id="reg3" value="&lt;b&gt;3. FingerDropout &amp;amp; Face Mask&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px;&quot;&gt;Zeros 1–2 fingers/face over short spans (self-occlusion)&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#FB7185;strokeWidth=1.5;fontColor=#0F172A;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="538" y="730" width="228" height="78" as="geometry" />
+        </mxCell>
+        <mxCell id="reg4" value="&lt;b&gt;4. Same-Class Part CutMix&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px;&quot;&gt;Swaps hand trajectories &amp;amp; lip contours between two signers performing the same sign&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#E11D48;strokeWidth=1.5;fontColor=#0F172A;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="48" y="824" width="350" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="reg5" value="&lt;b&gt;5. Adversarial Weight Perturbation (AWP)&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px;&quot;&gt;Injects worst-case weight perturbations after Epoch 50 to flatten loss landscape for unseen signers&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFE4E6;strokeColor=#E11D48;strokeWidth=1.5;fontColor=#881337;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="416" y="824" width="350" height="80" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== STAGE 5B: VALIDATION & 3-PHASE ABLATIONS ==================== -->
+        <mxCell id="s5b_bg" value="&lt;b&gt;SCIENTIFIC VALIDATION &amp;amp; 3-PHASE ABLATION PROTOCOL&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ECFDF5;strokeColor=#059669;strokeWidth=2;fontColor=#047857;fontSize=12;verticalAlign=top;spacingTop=8;arcSize=4;" vertex="1" parent="1">
+          <mxGeometry x="815" y="688" width="755" height="236" as="geometry" />
+        </mxCell>
+
+        <mxCell id="val_bar" value="&lt;b&gt;Strict 5-Fold GroupKFold by Signer ID:&lt;/b&gt; Zero signer overlap between train &amp;amp; test · Tracks Aggregate + &lt;b&gt;Worst-Case (Min-Signer) Score&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D1FAE5;strokeColor=#059669;strokeWidth=1.5;fontColor=#064E3B;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="835" y="728" width="715" height="44" as="geometry" />
+        </mxCell>
+
+        <mxCell id="ab1" value="&lt;b&gt;Phase 1: Feature Ablation&lt;/b&gt;&lt;hr style=&quot;border:0;border-top:1px solid #A7F3D0;margin:4px 0;&quot;&gt;&lt;font style=&quot;font-size:11px;&quot;&gt;80-pt Normalized + (ΔP, Δ²P)&lt;br&gt;vs.&lt;br&gt;Raw 543-pt MediaPipe &amp;amp;&lt;br&gt;Static RF / YOLO Baseline&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#10B981;strokeWidth=1.5;fontColor=#0F172A;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="835" y="788" width="226" height="118" as="geometry" />
+        </mxCell>
+        <mxCell id="ab2" value="&lt;b&gt;Phase 2: Backbone &amp;amp; Speed&lt;/b&gt;&lt;hr style=&quot;border:0;border-top:1px solid #A7F3D0;margin:4px 0;&quot;&gt;&lt;font style=&quot;font-size:11px;&quot;&gt;Hybrid 1D-CNN + Squeezeformer&lt;br&gt;vs.&lt;br&gt;BiLSTM &amp;amp; Vanilla Transformer&lt;br&gt;&lt;b&gt;ONNX/TFLite CPU &amp;lt; 25 ms&lt;/b&gt;&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#10B981;strokeWidth=1.5;fontColor=#0F172A;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1079" y="788" width="226" height="118" as="geometry" />
+        </mxCell>
+        <mxCell id="ab3" value="&lt;b&gt;Phase 3: Reg. &amp;amp; CTC Study&lt;/b&gt;&lt;hr style=&quot;border:0;border-top:1px solid #A7F3D0;margin:4px 0;&quot;&gt;&lt;font style=&quot;font-size:11px;&quot;&gt;FingerDropout + Part-CutMix&lt;br&gt;+ AWP + Aux CTC Loss&lt;br&gt;Audits BLEU-4, ROUGE-L,&lt;br&gt;chrF++ &amp;amp; &lt;b&gt;Min-Signer Score&lt;/b&gt;&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#10B981;strokeWidth=1.5;fontColor=#0F172A;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1323" y="788" width="227" height="118" as="geometry" />
+        </mxCell>
+
+        <!-- Dashed Feedback Links Between Bottom Strip & Main Pipeline -->
+        <mxCell id="e_reg_s2" value="Augments" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;dashed=1;strokeColor=#E11D48;strokeWidth=1.6;endArrow=block;endFill=1;fontSize=10;fontColor=#BE123C;exitX=0.58;exitY=0;entryX=0.5;entryY=1;" edge="1" parent="1" source="s5a_bg" target="s2_bg">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_reg_s3" value="AWP" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;dashed=1;strokeColor=#E11D48;strokeWidth=1.6;endArrow=block;endFill=1;fontSize=10;fontColor=#BE123C;exitX=0.92;exitY=0;entryX=0.25;entryY=1;" edge="1" parent="1" source="s5a_bg" target="s3_bg">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_s4_val" value="Evaluated via" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;dashed=1;strokeColor=#059669;strokeWidth=1.6;endArrow=block;endFill=1;fontSize=10;fontColor=#047857;exitX=0.5;exitY=1;entryX=0.62;entryY=0;" edge="1" parent="1" source="s4_bg" target="s5b_bg">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+
+  <!-- ==================== TAB 2: PROJECT PROGRESS & ROADMAP ==================== -->
+  <diagram id="project-progress-roadmap" name="2. Progress &amp; Roadmap">
+    <mxGraphModel dx="1600" dy="860" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="860" math="0" shadow="0">
+      <root>
+        <mxCell id="p0" />
+        <mxCell id="p1" parent="p0" />
+
+        <!-- Header -->
+        <mxCell id="p_hdr" value="&lt;b style=&quot;font-size:18px;&quot;&gt;AIDA 2026 NSL Research Project — Execution Roadmap &amp;amp; Current Progress Tracker&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:12px;color:#CBD5E1;&quot;&gt;Update milestone badge colors in draw.io as each stage completes to present live progress to mentors &amp;amp; judges&lt;/span&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#0F172A;strokeColor=#0F172A;fontColor=#FFFFFF;align=center;verticalAlign=middle;arcSize=12;" vertex="1" parent="p1">
+          <mxGeometry x="30" y="18" width="1540" height="66" as="geometry" />
+        </mxCell>
+
+        <!-- Status Legend Bar -->
+        <mxCell id="leg_bg" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#CBD5E1;strokeWidth=1.5;" vertex="1" parent="p1">
+          <mxGeometry x="30" y="100" width="1540" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="leg_lbl" value="&lt;b&gt;STATUS LEGEND:&lt;/b&gt;" style="text;html=1;align=left;verticalAlign=middle;fontColor=#334155;fontSize=12;" vertex="1" parent="p1">
+          <mxGeometry x="50" y="109" width="130" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="leg_done" value="&lt;b&gt;✓ COMPLETED&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DCFCE7;strokeColor=#16A34A;strokeWidth=1.5;fontColor=#166534;fontSize=11;" vertex="1" parent="p1">
+          <mxGeometry x="190" y="109" width="150" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="leg_next" value="&lt;b&gt;▶ UP NEXT / ACTIVE&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#2563EB;strokeWidth=1.5;fontColor=#1E40AF;fontSize=11;" vertex="1" parent="p1">
+          <mxGeometry x="360" y="109" width="170" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="leg_plan" value="&lt;b&gt;○ PLANNED&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F1F5F9;strokeColor=#64748B;strokeWidth=1.5;fontColor=#334155;fontSize=11;" vertex="1" parent="p1">
+          <mxGeometry x="550" y="109" width="140" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="leg_summary" value="&lt;b&gt;Overall Progress:&lt;/b&gt; 1 / 6 Milestones Completed (Proposal, Literature Study &amp;amp; Technical Plan Finalized · Ready for M1 Code Build)" style="text;html=1;align=right;verticalAlign=middle;fontColor=#0F172A;fontSize=12;" vertex="1" parent="p1">
+          <mxGeometry x="720" y="109" width="830" height="30" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== ROW 1: M0 -> M1 -> M2 ==================== -->
+        <!-- M0: DONE -->
+        <mxCell id="m0" value="&lt;div style=&quot;text-align:left;padding:10px 14px;&quot;&gt;&lt;span style=&quot;background:#16A34A;color:#FFFFFF;padding:2px 8px;border-radius:4px;font-size:11px;font-weight:bold;&quot;&gt;✓ COMPLETED&lt;/span&gt;&lt;br&gt;&lt;br&gt;&lt;b style=&quot;font-size:14px;color:#14532D;&quot;&gt;M0: Proposal &amp;amp; Research Architecture&lt;/b&gt;&lt;hr style=&quot;border:0;border-top:1px solid #86EFAC;margin:8px 0;&quot;&gt;&lt;span style=&quot;font-size:12px;line-height:1.6;&quot;&gt;☑ Literature review (Google ASL 1st–3rd, FAU YOLO, RF)&lt;br&gt;☑ Designed 80-pt anatomical filter &amp;amp; 830-d kinematics&lt;br&gt;☑ Specified Hybrid 1D-CNN + Squeezeformer + Decoder&lt;br&gt;☑ Designed 5-Fold Signer GroupKFold &amp;amp; 3-Phase ablations&lt;br&gt;☑ Verified RTX 5050 GPU env &amp;amp; full implementation plan&lt;/span&gt;&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DCFCE7;strokeColor=#16A34A;strokeWidth=2.5;fontColor=#0F172A;verticalAlign=top;arcSize=6;" vertex="1" parent="p1">
+          <mxGeometry x="30" y="176" width="480" height="284" as="geometry" />
+        </mxCell>
+
+        <!-- M1: UP NEXT -->
+        <mxCell id="m1" value="&lt;div style=&quot;text-align:left;padding:10px 14px;&quot;&gt;&lt;span style=&quot;background:#2563EB;color:#FFFFFF;padding:2px 8px;border-radius:4px;font-size:11px;font-weight:bold;&quot;&gt;▶ UP NEXT&lt;/span&gt;&lt;br&gt;&lt;br&gt;&lt;b style=&quot;font-size:14px;color:#1E3A8A;&quot;&gt;M1: Landmark &amp;amp; Kinematic Core Pipeline&lt;/b&gt;&lt;hr style=&quot;border:0;border-top:1px solid #93C5FD;margin:8px 0;&quot;&gt;&lt;span style=&quot;font-size:12px;line-height:1.6;&quot;&gt;☐ MediaPipe Holistic extractor (543 → 80 symmetric spec)&lt;br&gt;☐ NaN interpolation, mid-shoulder norm &amp;amp; 830-d kinematics&lt;br&gt;☐ Augmentations: Mirror, TimeWarp, FingerDropout, CutMix&lt;br&gt;☐ Dataset-agnostic NSL adapters + synthetic smoke dataset&lt;br&gt;☐ Strict 5-Fold GroupKFold by Signer ID + unit test suite&lt;/span&gt;&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#2563EB;strokeWidth=2.5;fontColor=#0F172A;verticalAlign=top;arcSize=6;" vertex="1" parent="p1">
+          <mxGeometry x="560" y="176" width="480" height="284" as="geometry" />
+        </mxCell>
+
+        <!-- M2: PLANNED -->
+        <mxCell id="m2" value="&lt;div style=&quot;text-align:left;padding:10px 14px;&quot;&gt;&lt;span style=&quot;background:#64748B;color:#FFFFFF;padding:2px 8px;border-radius:4px;font-size:11px;font-weight:bold;&quot;&gt;○ PLANNED&lt;/span&gt;&lt;br&gt;&lt;br&gt;&lt;b style=&quot;font-size:14px;color:#1E293B;&quot;&gt;M2: Squeezeformer Backbone &amp;amp; Track 2&lt;/b&gt;&lt;hr style=&quot;border:0;border-top:1px solid #CBD5E1;margin:8px 0;&quot;&gt;&lt;span style=&quot;font-size:12px;line-height:1.6;&quot;&gt;☐ Causal DWConv1D stem + 4-stage Squeezeformer (2× DS)&lt;br&gt;☐ Track 2 Head: Masked GAP + Dropout(0.5) + Label-Smooth CE&lt;br&gt;☐ Adversarial Weight Perturbation (AWP after Epoch 50)&lt;br&gt;☐ Baselines: Static RF, BiLSTM, Vanilla Transformer&lt;br&gt;☐ End-to-end 5-fold Track 2 GPU training &amp;amp; Min-Signer audit&lt;/span&gt;&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F1F5F9;strokeColor=#64748B;strokeWidth=2;fontColor=#0F172A;verticalAlign=top;arcSize=6;" vertex="1" parent="p1">
+          <mxGeometry x="1090" y="176" width="480" height="284" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== ROW 2: M5 <- M4 <- M3 ==================== -->
+        <!-- M3: PLANNED -->
+        <mxCell id="m3" value="&lt;div style=&quot;text-align:left;padding:10px 14px;&quot;&gt;&lt;span style=&quot;background:#64748B;color:#FFFFFF;padding:2px 8px;border-radius:4px;font-size:11px;font-weight:bold;&quot;&gt;○ PLANNED&lt;/span&gt;&lt;br&gt;&lt;br&gt;&lt;b style=&quot;font-size:14px;color:#1E293B;&quot;&gt;M3: Track 1 — Continuous Translation&lt;/b&gt;&lt;hr style=&quot;border:0;border-top:1px solid #CBD5E1;margin:8px 0;&quot;&gt;&lt;span style=&quot;font-size:12px;line-height:1.6;&quot;&gt;☐ Devanagari SentencePiece BPE tokenizer&lt;br&gt;☐ 2-Layer Causal Transformer Decoder + Aux CTC Head&lt;br&gt;☐ Joint training objective: L_total = L_CE + 0.3 · L_CTC&lt;br&gt;☐ Greedy &amp;amp; Beam Search Nepali sentence decoding&lt;br&gt;☐ BLEU-4, ROUGE-L, chrF++ &amp;amp; Min-Signer translation metrics&lt;/span&gt;&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F1F5F9;strokeColor=#64748B;strokeWidth=2;fontColor=#0F172A;verticalAlign=top;arcSize=6;" vertex="1" parent="p1">
+          <mxGeometry x="1090" y="520" width="480" height="284" as="geometry" />
+        </mxCell>
+
+        <!-- M4: PLANNED -->
+        <mxCell id="m4" value="&lt;div style=&quot;text-align:left;padding:10px 14px;&quot;&gt;&lt;span style=&quot;background:#64748B;color:#FFFFFF;padding:2px 8px;border-radius:4px;font-size:11px;font-weight:bold;&quot;&gt;○ PLANNED&lt;/span&gt;&lt;br&gt;&lt;br&gt;&lt;b style=&quot;font-size:14px;color:#1E293B;&quot;&gt;M4: 3-Phase Ablations &amp;amp; Edge Export&lt;/b&gt;&lt;hr style=&quot;border:0;border-top:1px solid #CBD5E1;margin:8px 0;&quot;&gt;&lt;span style=&quot;font-size:12px;line-height:1.6;&quot;&gt;☐ Automated runner for Phase 1, Phase 2 &amp;amp; Phase 3 ablations&lt;br&gt;☐ ONNX Runtime export + numerical parity verification&lt;br&gt;☐ CPU latency &amp;amp; FLOPs benchmark (&amp;lt; 25 ms/frame target)&lt;br&gt;☐ Auto-generated LaTeX &amp;amp; Markdown tables for paper&lt;br&gt;☐ High-DPI Matplotlib plots (Pareto, signer boxplots, CM)&lt;/span&gt;&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F1F5F9;strokeColor=#64748B;strokeWidth=2;fontColor=#0F172A;verticalAlign=top;arcSize=6;" vertex="1" parent="p1">
+          <mxGeometry x="560" y="520" width="480" height="284" as="geometry" />
+        </mxCell>
+
+        <!-- M5: PLANNED -->
+        <mxCell id="m5" value="&lt;div style=&quot;text-align:left;padding:10px 14px;&quot;&gt;&lt;span style=&quot;background:#64748B;color:#FFFFFF;padding:2px 8px;border-radius:4px;font-size:11px;font-weight:bold;&quot;&gt;○ PLANNED&lt;/span&gt;&lt;br&gt;&lt;br&gt;&lt;b style=&quot;font-size:14px;color:#1E293B;&quot;&gt;M5: Official NSL Runs &amp;amp; Live Webcam Demo&lt;/b&gt;&lt;hr style=&quot;border:0;border-top:1px solid #CBD5E1;margin:8px 0;&quot;&gt;&lt;span style=&quot;font-size:12px;line-height:1.6;&quot;&gt;☐ Plug official AIDA NSL datasets into manifest adapters&lt;br&gt;☐ Full 5-fold training &amp;amp; final competition evaluation&lt;br&gt;☐ Live webcam / video loop with 80-pt skeletal overlay&lt;br&gt;☐ Pillow Devanagari HUD + real-time FPS &amp;amp; latency readout&lt;br&gt;☐ Final research paper figures, demo video &amp;amp; submission&lt;/span&gt;&lt;/div&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F1F5F9;strokeColor=#64748B;strokeWidth=2;fontColor=#0F172A;verticalAlign=top;arcSize=6;" vertex="1" parent="p1">
+          <mxGeometry x="30" y="520" width="480" height="284" as="geometry" />
+        </mxCell>
+
+        <!-- Serpentine Flow Arrows -->
+        <mxCell id="pe_0_1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#16A34A;strokeWidth=2.5;endArrow=block;endFill=1;" edge="1" parent="p1" source="m0" target="m1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="pe_1_2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#2563EB;strokeWidth=2.5;endArrow=block;endFill=1;" edge="1" parent="p1" source="m1" target="m2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="pe_2_3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#64748B;strokeWidth=2.5;endArrow=block;endFill=1;" edge="1" parent="p1" source="m2" target="m3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="pe_3_4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#64748B;strokeWidth=2.5;endArrow=block;endFill=1;" edge="1" parent="p1" source="m3" target="m4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="pe_4_5" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#64748B;strokeWidth=2.5;endArrow=block;endFill=1;" edge="1" parent="p1" source="m4" target="m5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

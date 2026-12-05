@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aida_nsl"
+version = "0.1.0"
+description = "Team 32Bit — Hybrid 1D-CNN & Squeezeformer-Decoder over Kinematics-Filtered Landmarks for Nepali Sign Language (AIDA 2026)"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy",
+    "pandas",
+    "pyyaml",
+    "scikit-learn",
+    "torch",
+    "sentencepiece",
+    "sacrebleu",
+    "matplotlib",
+    "pillow",
+    "tqdm",
+]
+
+[project.optional-dependencies]
+export = ["onnx", "onnxruntime"]
+demo = ["opencv-python", "mediapipe"]
+dev = ["pytest"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

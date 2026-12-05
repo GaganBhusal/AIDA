@@ -1,0 +1,39 @@
+{
+  "experiment": "squeezeformer_track1",
+  "backbone": "squeezeformer",
+  "feature_mode": "kinematic_80",
+  "lambda_ctc": 0.3,
+  "vocab_size": 192,
+  "oof_metrics": {
+    "bleu4": 0.0,
+    "rouge_l": 0.1412129241916476,
+    "chrf++": 0.16021872678469437,
+    "t1_score": 0.09042949529290259,
+    "per_signer_chrf++": {
+      "signer_0c95ba": 0.24779468185474685,
+      "signer_5edeea": 0.06761274559569516,
+      "signer_e40063": 0.1423706313511091,
+      "signer_e46da6": 0.17861659456616763
+    },
+    "min_signer_score": 0.06761274559569516
+  },
+  "folds": [
+    {
+      "fold": 0,
+      "best_t1_score": 0.09042949529290259,
+      "metrics": {
+        "bleu4": 0.0,
+        "rouge_l": 0.1412129241916476,
+        "chrf++": 0.16021872678469437,
+        "t1_score": 0.09042949529290259,
+        "per_signer_chrf++": {
+          "signer_0c95ba": 0.24779468185474685,
+          "signer_5edeea": 0.06761274559569516,
+          "signer_e40063": 0.1423706313511091,
+          "signer_e46da6": 0.17861659456616763
+        },
+        "min_signer_score": 0.06761274559569516
+      }
+    }
+  ]
+}

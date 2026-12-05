@@ -1,0 +1,52 @@
+name: bilstm_track2
+task: track2
+
+data:
+  data_dir: aida-2026-nsl-semifinal
+  feature_mode: kinematic_80
+  max_seq_len: 384
+  canonical_len: 64
+  scrub_signer_biometrics: true
+  canonicalize_chirality: false
+  n_folds: 5
+  split_strategy: multishot_cv
+  num_workers: 0
+
+aug:
+  enabled: true
+  random_mirror_prob: 0.0
+  temporal_warp_prob: 0.7
+  min_warp_len: 48
+  max_warp_len: 80
+  speed_perturb_range: 0.25
+  finger_dropout_prob: 0.35
+  max_dropped_fingers: 2
+  face_mask_prob: 0.2
+  part_cutmix_prob: 0.3
+  affine_jitter_prob: 0.5
+  max_rot_deg: 8.0
+  scale_jitter_range: 0.10
+  resting_hand_drop_prob: 0.35
+
+model:
+  backbone: bilstm
+  d_model: 192
+  dropout: 0.25
+  label_smoothing: 0.1
+  use_cosine_head: true
+  cosine_scale: 20.0
+  signer_adv_weight: 0.5
+  consistency_weight: 0.5
+
+train:
+  seed: 42
+  epochs: 150
+  batch_size: 32
+  lr: 0.002
+  weight_decay: 0.01
+  warmup_epochs: 10
+  grad_clip: 1.0
+  use_amp: true
+  awp_enabled: false
+  ema_decay: 0.995
+  output_dir: outputs
