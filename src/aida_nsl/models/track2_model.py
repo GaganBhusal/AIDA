@@ -8,12 +8,16 @@ import torch.nn.functional as F
 
 from aida_nsl.config import ModelConfig
 from aida_nsl.models.baselines import BiLSTMEncoder, VanillaTransformerEncoder
+from aida_nsl.models.finals_encoders import QuartzNetEncoder, RegionSTGCNEncoder
 from aida_nsl.models.layers import grad_reverse
 from aida_nsl.models.squeezeformer import SqueezeformerEncoder
 
 
 def build_encoder(in_dim: int, cfg: ModelConfig) -> nn.Module:
     """Instantiate the configured temporal backbone."""
+    if cfg.backbone in {"quartznet", "region_stgcn"}:
+        encoder = QuartzNetEncoder if cfg.backbone == "quartznet" else RegionSTGCNEncoder
+        return encoder(in_dim, cfg.d_model, cfg.num_stages, cfg.kernel_size, cfg.dropout)
     if cfg.backbone == "squeezeformer":
         return SqueezeformerEncoder(
             in_dim=in_dim,
@@ -26,7 +30,13 @@ def build_encoder(in_dim: int, cfg: ModelConfig) -> nn.Module:
             causal=not cfg.bidirectional_conv,
         )
     if cfg.backbone == "bilstm":
-        return BiLSTMEncoder(in_dim=in_dim, d_model=cfg.d_model, num_layers=2, dropout=0.2)
+        return BiLSTMEncoder(
+            in_dim=in_dim,
+            d_model=cfg.d_model,
+            num_layers=2,
+            dropout=0.2,
+            use_input_bn=cfg.use_input_bn,
+        )
     if cfg.backbone == "transformer":
         return VanillaTransformerEncoder(
             in_dim=in_dim,
@@ -34,6 +44,7 @@ def build_encoder(in_dim: int, cfg: ModelConfig) -> nn.Module:
             num_layers=cfg.num_stages,
             num_heads=cfg.num_heads,
             dropout=0.2,
+            use_input_bn=cfg.use_input_bn,
         )
     raise ValueError(f"Unknown backbone: {cfg.backbone}")
 

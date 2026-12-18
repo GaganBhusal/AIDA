@@ -235,6 +235,7 @@ class Track1Translator(nn.Module):
         eos_id: int = 2,
         max_len: int = 48,
         beam_size: int = 3,
+        length_penalty: float = 0.2,
     ) -> list[list[int]]:
         self.eval()
         mem, mem_mask, _ = self.encode(x, enc_mask)
@@ -259,9 +260,54 @@ class Track1Translator(nn.Module):
                     topk_vals, topk_ids = torch.topk(log_probs, k=min(beam_size * 2, log_probs.numel()))
                     for val, tid in zip(topk_vals.tolist(), topk_ids.tolist()):
                         candidates.append((score + val, seq + [tid], tid == eos_id))
-                candidates.sort(key=lambda item: item[0] / max(1.0, (len(item[1]) - 1) ** 0.7), reverse=True)
+                candidates.sort(key=lambda item: item[0] / max(1.0, (len(item[1]) - 1) ** length_penalty), reverse=True)
                 beams = candidates[:beam_size]
                 if all(item[2] for item in beams):
                     break
             results.append(beams[0][1])
         return results
+
+    @staticmethod
+    @torch.no_grad()
+    def joint_ensemble_decode(
+        models: list["Track1Translator"],
+        x: torch.Tensor,
+        enc_mask: torch.Tensor | None,
+        bos_id: int = 1,
+        eos_id: int = 2,
+        max_len: int = 48,
+    ) -> list[list[int]]:
+        """Step-by-step greedy ensemble decoding averaging log-probabilities across shared-vocab models."""
+        assert len(models) >= 1, "Provide at least one Track1Translator model"
+        encoded = []
+        for m in models:
+            m.eval()
+            mem, mem_mask, _ = m.encode(x, enc_mask)
+            encoded.append((m, mem, mem_mask))
+
+        B = x.shape[0]
+        pad_id = models[0].pad_id
+        ys = torch.full((B, 1), bos_id, dtype=torch.long, device=x.device)
+        finished = torch.zeros(B, dtype=torch.bool, device=x.device)
+        special = {bos_id, eos_id, pad_id}
+
+        for step in range(max_len - 1):
+            avg_lp: torch.Tensor | None = None
+            for m, mem, mem_mask in encoded:
+                step_logits = m.decode_step(ys, mem, mem_mask)[:, -1, :]
+                lp = torch.log_softmax(step_logits.float(), dim=-1)
+                avg_lp = lp if avg_lp is None else (avg_lp + lp)
+            assert avg_lp is not None
+            avg_lp = avg_lp / float(len(encoded))
+            if step == 0:
+                avg_lp[:, eos_id] = -1e4
+            for b in range(B):
+                if not finished[b]:
+                    Track1Translator._suppress_stutter_1d(avg_lp[b], ys[b].tolist(), special)
+            next_tok = avg_lp.argmax(dim=-1)
+            next_tok = torch.where(finished, torch.full_like(next_tok, pad_id), next_tok)
+            ys = torch.cat([ys, next_tok.unsqueeze(1)], dim=1)
+            finished = finished | (next_tok == eos_id)
+            if finished.all():
+                break
+        return ys.cpu().tolist()

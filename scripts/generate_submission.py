@@ -14,7 +14,8 @@ def main() -> None:
     parser.add_argument("--t2-ckpts", nargs="+", required=True)
     parser.add_argument("--t1-ckpts", nargs="+", required=True)
     parser.add_argument("--out", default="outputs/submission.csv")
-    parser.add_argument("--beam-size", type=int, default=3)
+    parser.add_argument("--beam-size", type=int, default=1)
+    parser.add_argument("--no-t1-joint", action="store_true", help="Disable shared-vocab joint log-prob decoding.")
     parser.add_argument("--t2-weights", type=float, nargs="*", default=None, help="Optional weight per --t2-ckpts entry.")
     args = parser.parse_args()
 
@@ -28,6 +29,7 @@ def main() -> None:
         out_csv=args.out,
         beam_size=args.beam_size,
         t2_weights=args.t2_weights,
+        t1_joint=not args.no_t1_joint,
     )
     print(f"Saved validated submission ({len(sub)} rows) to {args.out}")
 

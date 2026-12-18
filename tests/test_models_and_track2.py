@@ -26,8 +26,10 @@ def test_causal_depthwise_conv_no_future_leakage() -> None:
 
 
 def test_backbones_forward_backward_and_awp() -> None:
-    for backbone in ("squeezeformer", "bilstm", "transformer"):
-        cfg = ModelConfig(backbone=backbone, d_model=64, num_stages=2, num_heads=4, kernel_size=7)
+    for backbone, use_bn in (("squeezeformer", False), ("bilstm", False), ("bilstm", True), ("transformer", False), ("transformer", True)):
+        cfg = ModelConfig(
+            backbone=backbone, d_model=64, num_stages=2, num_heads=4, kernel_size=7, use_input_bn=use_bn
+        )
         model = Track2Classifier(in_dim=830, num_classes=20, cfg=cfg)
         x = torch.randn(4, 40, 830)
         mask = torch.ones(4, 40, dtype=torch.bool)

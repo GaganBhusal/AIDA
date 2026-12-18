@@ -9,13 +9,23 @@ import torch
 import torch.nn as nn
 from sklearn.ensemble import RandomForestClassifier
 
+from aida_nsl.models.layers import MaskedBatchNorm1d
+
 
 class BiLSTMEncoder(nn.Module):
     """Multi-layer Bidirectional LSTM sequence encoder baseline."""
 
-    def __init__(self, in_dim: int, d_model: int = 192, num_layers: int = 2, dropout: float = 0.2) -> None:
+    def __init__(
+        self,
+        in_dim: int,
+        d_model: int = 192,
+        num_layers: int = 2,
+        dropout: float = 0.2,
+        use_input_bn: bool = False,
+    ) -> None:
         super().__init__()
         self.d_model = d_model
+        self.in_bn = MaskedBatchNorm1d(in_dim) if use_input_bn else None
         self.proj = nn.Sequential(
             nn.Linear(in_dim, d_model),
             nn.LayerNorm(d_model),
@@ -33,6 +43,8 @@ class BiLSTMEncoder(nn.Module):
     def forward(
         self, x: torch.Tensor, mask: torch.Tensor | None = None
     ) -> tuple[torch.Tensor, torch.Tensor | None]:
+        if self.in_bn is not None:
+            x = self.in_bn(x, mask)
         h = self.proj(x)
         if mask is not None:
             lengths = mask.sum(dim=1).clamp(min=1).cpu()
@@ -60,9 +72,11 @@ class VanillaTransformerEncoder(nn.Module):
         num_heads: int = 8,
         dropout: float = 0.2,
         max_len: int = 1024,
+        use_input_bn: bool = False,
     ) -> None:
         super().__init__()
         self.d_model = d_model
+        self.in_bn = MaskedBatchNorm1d(in_dim) if use_input_bn else None
         self.proj = nn.Linear(in_dim, d_model)
         pe = self._build_sinusoidal_pe(max_len, d_model)
         self.register_buffer("pe", pe, persistent=False)
@@ -92,6 +106,8 @@ class VanillaTransformerEncoder(nn.Module):
         self, x: torch.Tensor, mask: torch.Tensor | None = None
     ) -> tuple[torch.Tensor, torch.Tensor | None]:
         T = x.shape[1]
+        if self.in_bn is not None:
+            x = self.in_bn(x, mask)
         h = self.proj(x) + self.pe[:, :T, :]
         src_key_padding_mask = (~mask) if mask is not None else None
         h = self.encoder(h, src_key_padding_mask=src_key_padding_mask)

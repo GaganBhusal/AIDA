@@ -176,8 +176,10 @@ class NSLIsolatedDataset(_BaseLandmarkDataset):
         cache_in_ram: bool = True,
         shared_store: dict[str, np.ndarray] | None = None,
         two_view: bool = False,
+        offline_views: dict[str, np.ndarray] | None = None,
     ) -> None:
         super().__init__(df, data_cfg, aug_cfg, is_train, seed, cache_in_ram, shared_store)
+        self.offline_views = offline_views
         self.two_view = bool(two_view and is_train)
         self.has_labels = "label_id" in self.df.columns
         self._class_to_indices: dict[int, list[int]] = defaultdict(list)
@@ -187,7 +189,12 @@ class NSLIsolatedDataset(_BaseLandmarkDataset):
 
     def _build_view(self, raw_p_norm: np.ndarray, idx: int, label_id: int | None) -> np.ndarray:
         p_norm = raw_p_norm
-        if self.is_train and self.aug_cfg is not None and self.feature_mode != "raw_543":
+        if self.offline_views is not None:
+            variants = self.offline_views[str(self.df.iloc[idx]["path"])]
+            pick = self._make_item_rng().integers(len(variants) + 1)
+            if pick:
+                p_norm = variants[pick - 1]
+        elif self.is_train and self.aug_cfg is not None and self.feature_mode != "raw_543":
             rng = self._make_item_rng()
             partner = None
             if label_id is not None:

@@ -46,7 +46,11 @@ def test_track1_joint_loss_and_decoding() -> None:
 
     greedy = model.greedy_decode(x, mask, max_len=10)
     beam = model.beam_search_decode(x, mask, max_len=10, beam_size=2)
+    joint_single = Track1Translator.joint_ensemble_decode([model], x, mask, max_len=10)
+    joint_pair = Track1Translator.joint_ensemble_decode([model, model], x, mask, max_len=10)
     assert len(greedy) == 2 and len(beam) == 2
+    assert joint_single == greedy
+    assert joint_pair == greedy
 
 
 def test_track1_e2e_smoke_on_real_aida(tmp_path: Path) -> None:

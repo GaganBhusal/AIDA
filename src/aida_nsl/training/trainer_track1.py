@@ -224,6 +224,7 @@ def train_track1_cv(
         awp = AWP(model, adv_lr=cfg.train.awp_lr, adv_eps=cfg.train.awp_eps)
         stepper = _T1Stepper(model, cfg, criterion, optimizer, awp, ema_helper, device, signer_to_idx)
 
+        epoch_scores: list[float] = []
         best_score = -1.0
         best_va_preds: list[str] = []
         best_metrics: dict[str, Any] = {}
@@ -240,6 +241,7 @@ def train_track1_cv(
                 eval_model, va_loader, tokenizer, device, max_len=cfg.model.max_decode_len
             )
             metrics = compute_track1_metrics(preds, refs, pids, data_dir=cfg.data.data_dir)
+            epoch_scores.append(float(metrics["t1_score"]))
             if metrics["t1_score"] >= best_score:
                 best_score = metrics["t1_score"]
                 best_va_preds = preds
@@ -267,7 +269,7 @@ def train_track1_cv(
 
         for local_i, orig_i in enumerate(va_idx):
             oof_preds[int(orig_i)] = best_va_preds[local_i]
-        fold_summaries.append({"fold": fold_idx, "best_t1_score": best_score, "metrics": best_metrics})
+        fold_summaries.append({"fold": fold_idx, "best_t1_score": best_score, "epoch_scores": epoch_scores, "metrics": best_metrics})
 
     cov_idx = sorted(oof_preds.keys())
     oof_metrics = compute_track1_metrics(
@@ -295,8 +297,12 @@ def train_track1_full_data(
     seeds: list[int] | None = None,
     pretrained_encoder_ckpt: str | Path | None = None,
     df_override: pd.DataFrame | None = None,
+    stop_epoch: int | None = None,
 ) -> list[Path]:
     """Train on 100% of Track 1 data across multiple seeds for final ensemble submission."""
+    last_epoch = cfg.train.epochs if stop_epoch is None else stop_epoch
+    if not 1 <= last_epoch <= cfg.train.epochs:
+        raise ValueError("stop_epoch must be within the configured schedule")
     run_seeds = seeds if seeds is not None else [cfg.train.seed, cfg.train.seed + 100, cfg.train.seed + 200]
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
@@ -317,7 +323,7 @@ def train_track1_full_data(
 
     saved_ckpts: list[Path] = []
     for s in run_seeds:
-        print(f"[Track 1 Full-Data] Training seed={s} on all {len(df)} clips ({cfg.train.epochs} epochs)...", flush=True)
+        print(f"[Track 1 Full-Data] Training seed={s} on all {len(df)} clips (export epoch {last_epoch}, schedule {cfg.train.epochs})...", flush=True)
         seed_everything(s)
         ds = _train_dataset(df, cfg, tokenizer, s, store)
         loader = DataLoader(ds, batch_size=cfg.train.batch_size, shuffle=True,
@@ -338,20 +344,20 @@ def train_track1_full_data(
         stepper = _T1Stepper(model, cfg, criterion, optimizer, awp, ema_helper, device, signer_to_idx)
 
         last_loss = 0.0
-        for epoch in range(1, cfg.train.epochs + 1):
+        for epoch in range(1, last_epoch + 1):
             model.train()
             for batch in loader:
                 last_loss = stepper.step(batch, epoch)
             scheduler.step()
-            if epoch == 1 or epoch % 10 == 0 or epoch == cfg.train.epochs:
+            if epoch == 1 or epoch % 10 == 0 or epoch == last_epoch:
                 print(f"  [T1 Seed {s}] Ep {epoch:03d}/{cfg.train.epochs} | last_loss={last_loss:.4f}", flush=True)
 
-        export_model = ema_helper.ema if ema_helper is not None else model
+        export_model = ema_helper.ema if ema_helper is not None and (stop_epoch is None or last_epoch >= cfg.train.warmup_epochs) else model
         ckpt_path = out_dir / f"seed{s}_final.pt"
         torch.save(
             {
                 "model_state_dict": export_model.state_dict(),
-                "seed": s,
+                "epoch": last_epoch, "seed": s,
                 "tokenizer_model": tokenizer.model_path,
                 "config": cfg.to_dict(),
             },

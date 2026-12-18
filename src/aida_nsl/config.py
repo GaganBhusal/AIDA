@@ -59,6 +59,7 @@ class ModelConfig:
     signer_adv_weight: float = 0.5
     consistency_weight: float = 0.5
     bidirectional_conv: bool = False
+    use_input_bn: bool = False
     # Track 1 decoder & CTC
     decoder_layers: int = 2
     vocab_size: int = 256

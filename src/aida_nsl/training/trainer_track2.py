@@ -146,6 +146,7 @@ def train_track2_cv(
     df_override: pd.DataFrame | None = None,
     folds_to_run: list[int] | None = None,
     shared_store: dict[str, np.ndarray] | None = None,
+    offline_views: dict[str, np.ndarray] | None = None,
 ) -> dict[str, Any]:
     """Run N-fold Track 2 CV training and save checkpoints, OOF predictions, and summary JSON."""
     seed_everything(cfg.train.seed)
@@ -203,6 +204,7 @@ def train_track2_cv(
             seed=cfg.train.seed + fold_idx,
             shared_store=store,
             two_view=use_two_view,
+            offline_views=offline_views,
         )
         va_ds = NSLIsolatedDataset(
             va_df, cfg.data, None, is_train=False, seed=cfg.train.seed + fold_idx, shared_store=store
@@ -242,6 +244,7 @@ def train_track2_cv(
         )
         awp = AWP(model, adv_lr=cfg.train.awp_lr, adv_eps=cfg.train.awp_eps)
 
+        epoch_scores: list[float] = []
         best_score = -1.0
         best_probs: np.ndarray | None = None
         best_metrics: dict[str, Any] = {}
@@ -309,6 +312,7 @@ def train_track2_cv(
             preds = [idx_to_sign[int(i)] for i in pred_ids]
             metrics = compute_track2_metrics(preds, refs, pids, data_dir=cfg.data.data_dir)
 
+            epoch_scores.append(float(metrics["t2_score"]))
             if metrics["t2_score"] > best_score:
                 best_score = metrics["t2_score"]
                 best_probs = probs
@@ -335,7 +339,7 @@ def train_track2_cv(
         oof_probs[va_idx] = best_probs
         oof_covered[va_idx] = True
         fold_summaries.append(
-            {"fold": fold_idx, "best_t2_score": best_score, "metrics": best_metrics}
+            {"fold": fold_idx, "best_t2_score": best_score, "epoch_scores": epoch_scores, "metrics": best_metrics}
         )
 
     cov_idx = np.where(oof_covered)[0]
@@ -371,8 +375,12 @@ def train_track2_full_data(
     cfg: ExperimentConfig,
     seeds: list[int] | None = None,
     df_override: pd.DataFrame | None = None,
+    stop_epoch: int | None = None,
 ) -> list[Path]:
     """Train on 100% of Track 2 data across multiple seeds with EMA."""
+    last_epoch = cfg.train.epochs if stop_epoch is None else stop_epoch
+    if not 1 <= last_epoch <= cfg.train.epochs:
+        raise ValueError("stop_epoch must be within the configured schedule")
     run_seeds = seeds if seeds is not None else [cfg.train.seed, cfg.train.seed + 100, cfg.train.seed + 200]
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     use_amp = cfg.train.use_amp and device.type == "cuda"
@@ -395,7 +403,7 @@ def train_track2_full_data(
 
     use_two_view = float(cfg.model.consistency_weight) > 0.0 and cfg.aug.enabled
     for s in run_seeds:
-        print(f"[Track 2 Full-Data] Training seed={s} on all {len(df)} clips ({cfg.train.epochs} epochs)...", flush=True)
+        print(f"[Track 2 Full-Data] Training seed={s} on all {len(df)} clips (export epoch {last_epoch}, schedule {cfg.train.epochs})...", flush=True)
         seed_everything(s)
         ds = NSLIsolatedDataset(
             df, cfg.data, cfg.aug, is_train=True, seed=s, shared_store=store, two_view=use_two_view
@@ -419,7 +427,7 @@ def train_track2_full_data(
         scheduler = _build_cosine_warmup_scheduler(optimizer, cfg.train.epochs, cfg.train.warmup_epochs)
         awp = AWP(model, adv_lr=cfg.train.awp_lr, adv_eps=cfg.train.awp_eps)
 
-        for epoch in range(1, cfg.train.epochs + 1):
+        for epoch in range(1, last_epoch + 1):
             model.train()
             grl_lambda = min(1.0, float(epoch) / float(max(1, min(25, cfg.train.epochs))))
             for batch in loader:
@@ -472,12 +480,12 @@ def train_track2_full_data(
                 if ema_helper is not None:
                     ema_helper.update(model)
             scheduler.step()
-            if epoch == 1 or epoch % 10 == 0 or epoch == cfg.train.epochs:
+            if epoch == 1 or epoch % 10 == 0 or epoch == last_epoch:
                 print(f"  [T2 Seed {s}] Ep {epoch:03d}/{cfg.train.epochs} | last_loss={float(loss.detach().cpu()):.4f}", flush=True)
 
-        export_model = ema_helper.ema if ema_helper is not None else model
+        export_model = ema_helper.ema if ema_helper is not None and (stop_epoch is None or last_epoch >= cfg.train.warmup_epochs) else model
         ckpt_path = out_dir / f"seed{s}_final.pt"
-        torch.save({"model_state_dict": export_model.state_dict(), "seed": s, "config": cfg.to_dict()}, ckpt_path)
+        torch.save({"model_state_dict": export_model.state_dict(), "epoch": last_epoch, "seed": s, "config": cfg.to_dict()}, ckpt_path)
         saved_ckpts.append(ckpt_path)
 
     return saved_ckpts

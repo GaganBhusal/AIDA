@@ -1,0 +1,20 @@
+# Competition dataset (strictly private under NDA - never commit)
+aida-2026-nsl-semifinal/
+
+# Python artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+
+# Training outputs, checkpoints, and submissions
+outputs/
+submission*.csv
+ababa/
+*.pt
+*.onnx
+*.log
+
+# OS / Editor
+.DS_Store
