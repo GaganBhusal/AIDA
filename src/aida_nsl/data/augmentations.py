@@ -76,8 +76,8 @@ def spatial_affine_jitter(
     cos_t, sin_t = math.cos(theta), math.sin(theta)
 
     out = p_norm.copy()
-    x = out[..., 0]
-    y = out[..., 1]
+    x = p_norm[..., 0]
+    y = p_norm[..., 1]
     out[..., 0] = scale * (x * cos_t - y * sin_t)
     out[..., 1] = scale * (x * sin_t + y * cos_t)
     out[..., 2] = scale * out[..., 2]

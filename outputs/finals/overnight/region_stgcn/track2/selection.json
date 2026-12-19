@@ -1,0 +1,7 @@
+{
+  "fold0_epoch": 84,
+  "fold1_candidate_score": 0.1452129595922825,
+  "fold1_final_score": 0.14571795342013572,
+  "selected_epoch": 100,
+  "schedule_epochs": 100
+}

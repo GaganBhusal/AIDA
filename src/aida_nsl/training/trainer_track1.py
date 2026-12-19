@@ -161,6 +161,7 @@ def train_track1_cv(
     folds_to_run: list[int] | None = None,
     pretrained_encoder_ckpt: str | Path | None = None,
     shared_store: dict[str, np.ndarray] | None = None,
+    export_last: bool = False,
 ) -> dict[str, Any]:
     """Run N-fold Track 1 CV (BPE fit strictly on each fold's training sentences)."""
     seed_everything(cfg.train.seed)
@@ -267,6 +268,18 @@ def train_track1_cv(
                 if preds and refs and (epoch % 20 == 0 or epoch == cfg.train.epochs):
                     print(f"    sample ref: '{refs[0]}' | pred: '{preds[0]}'", flush=True)
 
+        if export_last:
+            # Preselected endpoint for comparisons independent of validation peak selection.
+            torch.save(
+                {
+                    "model_state_dict": eval_model.state_dict(),
+                    "epoch": epoch,
+                    "metrics": metrics,
+                    "tokenizer_model": tokenizer.model_path,
+                    "config": cfg.to_dict(),
+                },
+                out_dir / f"fold{fold_idx}_last.pt",
+            )
         for local_i, orig_i in enumerate(va_idx):
             oof_preds[int(orig_i)] = best_va_preds[local_i]
         fold_summaries.append({"fold": fold_idx, "best_t1_score": best_score, "epoch_scores": epoch_scores, "metrics": best_metrics})

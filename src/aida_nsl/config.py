@@ -61,6 +61,7 @@ class ModelConfig:
     bidirectional_conv: bool = False
     use_input_bn: bool = False
     # Track 1 decoder & CTC
+    decoder_history_dropout: float = 0.0
     decoder_layers: int = 2
     vocab_size: int = 256
     lambda_ctc: float = 0.3

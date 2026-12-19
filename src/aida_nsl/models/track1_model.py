@@ -43,6 +43,7 @@ class Track1Translator(nn.Module):
             persistent=False,
         )
         self.emb_drop = nn.Dropout(0.1)
+        self.history_dropout = cfg.decoder_history_dropout
 
         dec_layer = nn.TransformerDecoderLayer(
             d_model=cfg.d_model,
@@ -112,7 +113,13 @@ class Track1Translator(nn.Module):
     ) -> torch.Tensor:
         L = tgt_in.shape[1]
         pe = self._get_pos_emb(L, tgt_in.device).to(mem.dtype)
-        tgt_emb = self.emb_drop(self.tok_emb(tgt_in) * math.sqrt(self.d_model) + pe)
+        tokens = self.tok_emb(tgt_in)
+        if self.training and self.history_dropout > 0:
+            # Hide whole previous tokens while retaining BOS and positional information.
+            hide = torch.rand_like(tgt_in, dtype=torch.float32) < self.history_dropout
+            hide[:, 0] = False
+            tokens = tokens.masked_fill(hide.unsqueeze(-1), 0)
+        tgt_emb = self.emb_drop(tokens * math.sqrt(self.d_model) + pe)
         causal_mask = nn.Transformer.generate_square_subsequent_mask(L, device=tgt_in.device, dtype=torch.bool)
         tgt_pad_mask = tgt_in == self.pad_id
         mem_pad_mask = (~mem_mask) if mem_mask is not None else None

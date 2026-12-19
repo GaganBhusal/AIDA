@@ -1,0 +1,710 @@
+{
+  "01_public": {
+    "title": "Public leaderboard milestones",
+    "desc": "Finals only \u00b7 selected submissions reported by Team 32 bit",
+    "names": [
+      "Squeezeformer",
+      "Transformer",
+      "BiLSTM",
+      "BiLSTM + beam 3",
+      "Overnight Transformer",
+      "QuartzNet",
+      "Region ST-GCN",
+      "BiLSTM motion",
+      "Squeezeformer translation",
+      "Cross"
+    ],
+    "cols": [
+      "Public score"
+    ],
+    "data": [
+      [
+        0.01684
+      ],
+      [
+        0.03225
+      ],
+      [
+        0.04192
+      ],
+      [
+        0.0441
+      ],
+      [
+        0.04044
+      ],
+      [
+        0.03526
+      ],
+      [
+        0.02322
+      ],
+      [
+        0.05398
+      ],
+      [
+        0.03675
+      ],
+      [
+        0.20539
+      ]
+    ],
+    "source": "Team-provided Kaggle scores, 19 Dec 2026. Rows represent separate submissions.",
+    "kind": "bar"
+  },
+  "02_support": {
+    "title": "How much training support was available?",
+    "desc": "Count and share of each population \u00b7 training data only",
+    "names": [
+      "Sentences by signer",
+      "Labels by examples",
+      "Held-out word tokens"
+    ],
+    "cols": [
+      "Largest signer",
+      "Other signers",
+      "One example",
+      "Repeated",
+      "Missing from fold sentences",
+      "Seen in fold sentences"
+    ],
+    "data": [
+      [
+        193,
+        88
+      ],
+      [
+        1328,
+        170
+      ],
+      [
+        555,
+        710
+      ]
+    ],
+    "source": "train_t1.csv, train_t2.csv, deep_study/RESULTS.md. Word counts use five-fold splits.",
+    "kind": "shares"
+  },
+  "03_augmentation": {
+    "title": "Live augmentation beat four stored variants",
+    "desc": "BiLSTM recognition \u00b7 identical validation clips \u00b7 higher is better",
+    "names": [
+      "Fold 0",
+      "Fold 1",
+      "Mean"
+    ],
+    "cols": [
+      "On the fly",
+      "Stored variants"
+    ],
+    "data": [
+      [
+        0.12702284165698802,
+        0.11714597742992355
+      ],
+      [
+        0.18981904012588513,
+        0.15697263079501023
+      ],
+      [
+        0.15842094089143657,
+        0.1370593041124669
+      ]
+    ],
+    "source": "offline_bilstm/comparison.json. Best validation checkpoint per fold.",
+    "kind": "bars"
+  },
+  "04_translation": {
+    "title": "From sentence retrieval to word generation",
+    "desc": "Track 1 \u00b7 five-fold mean and former semifinal replay",
+    "names": [
+      "GRU from scratch",
+      "Phrase retrieval",
+      "Agreement",
+      "Shared vocabulary rank",
+      "Ordered generation",
+      "Adaptive length search",
+      "Cross translator"
+    ],
+    "cols": [
+      "Five folds",
+      "Replay"
+    ],
+    "data": [
+      [
+        0.09915,
+        0.07373
+      ],
+      [
+        0.14225,
+        0.10606
+      ],
+      [
+        0.15605,
+        0.13066
+      ],
+      [
+        0.16184,
+        0.13448
+      ],
+      [
+        0.15572,
+        0.16499
+      ],
+      [
+        0.18936,
+        0.17728
+      ],
+      [
+        0.18792748026671363,
+        0.17893742522408757
+      ]
+    ],
+    "source": "translation_lab, stream_lab, transfer_lab and deep_study results, warp_study/cross.json.",
+    "kind": "matrix"
+  },
+  "05_recognition": {
+    "title": "Recognition improved through reference matching",
+    "desc": "Track 2 \u00b7 mean over five folds with repeated labels",
+    "names": [
+      "Dilated TCN",
+      "BiGRU",
+      "GRU + TCN + attention",
+      "TCN + verifiers",
+      "Regional + TCN + verifiers",
+      "Ordered-pair ensemble",
+      "Density ensemble",
+      "Crop DTW",
+      "Cross recognizer"
+    ],
+    "cols": [
+      "Track 2"
+    ],
+    "data": [
+      [
+        0.15213
+      ],
+      [
+        0.15503
+      ],
+      [
+        0.16858
+      ],
+      [
+        0.1734
+      ],
+      [
+        0.1934
+      ],
+      [
+        0.20435
+      ],
+      [
+        0.21122
+      ],
+      [
+        0.2130685164
+      ],
+      [
+        0.2191714255564771
+      ]
+    ],
+    "source": "dec18/candidates.md, translation_lab, deep_study, warp_study. The first three rows use seed 42.",
+    "kind": "bar"
+  },
+  "06_wrist": {
+    "title": "Two wrist estimates rarely agreed on test clips",
+    "desc": "Visible wrist pairs more than 0.35 shoulder widths apart \u00b7 percentage",
+    "names": [
+      "Translation train",
+      "Translation test",
+      "Recognition train",
+      "Recognition test"
+    ],
+    "cols": [
+      "Before",
+      "After alignment"
+    ],
+    "data": [
+      [
+        0.768499888218198,
+        0.768499888218198
+      ],
+      [
+        99.81271883397118,
+        1.2702548652389871
+      ],
+      [
+        0.422772118425544,
+        0.422772118425544
+      ],
+      [
+        99.753114772923,
+        0.1607624734454843
+      ]
+    ],
+    "source": "pose_study/T1_geometry.json and T2_geometry.json. This diagnostic has no target labels.",
+    "kind": "pct"
+  },
+  "07_alignment": {
+    "title": "Alignment recovered much of the simulated loss",
+    "desc": "Earlier density ensemble \u00b7 same held-out queries and references",
+    "names": [
+      "Original clips",
+      "Simulated camera shift",
+      "Shift + correction",
+      "Shift + correction + blend"
+    ],
+    "cols": [
+      "Translation",
+      "Recognition",
+      "Combined"
+    ],
+    "data": [
+      [
+        0.1893623915951714,
+        0.21121663457170686,
+        0.20028951308343915
+      ],
+      [
+        0.06356172850400038,
+        0.07411009836487799,
+        0.06883591343443919
+      ],
+      [
+        0.1783069806756301,
+        0.2125566178084136,
+        0.19543179924202186
+      ],
+      [
+        0.18325224992099232,
+        0.21550750018833686,
+        0.19937987505466456
+      ]
+    ],
+    "source": "pose_study/paired.json. Each task contributes one half of the combined score.",
+    "kind": "matrix"
+  },
+  "08_edges": {
+    "title": "How much footage did each crop remove?",
+    "desc": "Frame-weighted rates \u00b7 second crop uses the remaining frames as its denominator",
+    "names": [
+      "Translation train",
+      "Translation test",
+      "Recognition train",
+      "Recognition test"
+    ],
+    "cols": [
+      "No hand visible",
+      "Extra quiet edges"
+    ],
+    "data": [
+      [
+        6.55216,
+        1.38609
+      ],
+      [
+        3.9553,
+        2.14407
+      ],
+      [
+        17.5351,
+        2.16776
+      ],
+      [
+        17.64918,
+        0.69336
+      ]
+    ],
+    "source": "hold_study/T1_trim.npz and T2_trim.npz. Rates have different denominators and should not be added.",
+    "kind": "pct"
+  },
+  "09_timing": {
+    "title": "Dynamic time warping helped direct matching",
+    "desc": "Track 2 \u00b7 same learned vectors and references \u00b7 five-fold averages",
+    "names": [
+      "Original timing grid",
+      "Motion-trimmed query"
+    ],
+    "cols": [
+      "Fixed / clean",
+      "DTW / clean",
+      "Fixed / shift",
+      "DTW / shift"
+    ],
+    "data": [
+      [
+        0.1803141168777877,
+        0.2091344148527315,
+        0.18059619931130255,
+        0.20799431978689364
+      ],
+      [
+        0.18428040385200725,
+        0.21306851640663216,
+        0.18453381371264582,
+        0.20756758808673753
+      ]
+    ],
+    "source": "hold_study/scores.json. Direct frame matchers, excluding the previous ensemble.",
+    "kind": "matrix"
+  },
+  "10_finalists": {
+    "title": "The strongest method depends on the test",
+    "desc": "Combined score \u00b7 each column is a separate local evaluation",
+    "names": [
+      "Earlier Crop Sync",
+      "Earlier Crop DTW",
+      "Trim training / Sync",
+      "Trim training / DTW",
+      "DTW training / Sync",
+      "DTW training / DTW",
+      "Cross"
+    ],
+    "cols": [
+      "Clean CV",
+      "Shifted CV",
+      "Replay",
+      "Shifted replay"
+    ],
+    "data": [
+      [
+        0.20029781000981725,
+        0.1995201862536562,
+        0.20126845587263428,
+        0.201822274088467
+      ],
+      [
+        0.2004979983366729,
+        0.19664233322803795,
+        0.20942937350897534,
+        0.2096757744360665
+      ],
+      [
+        0.19999412514154774,
+        0.1953234927664652,
+        0.20493545376340924,
+        0.18800731286901196
+      ],
+      [
+        0.20270185435127525,
+        0.19607330631612552,
+        0.2125297420604446,
+        0.19901145227713835
+      ],
+      [
+        0.19783302935891242,
+        0.19494163798150183,
+        0.19506797278067772,
+        0.18395129235586882
+      ],
+      [
+        0.1999319091214421,
+        0.19302038554056306,
+        0.19280506583043294,
+        0.18555557043073515
+      ],
+      [
+        0.20354945291159537,
+        0.19939936704145192,
+        0.20942937350897534,
+        0.20614302480806995
+      ]
+    ],
+    "source": "warp_study/summary.json and cross.json. Cross was selected after viewing the five-fold results.",
+    "kind": "matrix"
+  },
+  "11_folds": {
+    "title": "Cross varied substantially across folds",
+    "desc": "Original validation clips \u00b7 equal-weight fold mean",
+    "names": [
+      "Fold 0",
+      "Fold 1",
+      "Fold 2",
+      "Fold 3",
+      "Fold 4",
+      "Mean"
+    ],
+    "cols": [
+      "Translation",
+      "Recognition",
+      "Combined"
+    ],
+    "data": [
+      [
+        0.17195717708633268,
+        0.23983739837398374,
+        0.2058972877301582
+      ],
+      [
+        0.20324118444512795,
+        0.23492831874883635,
+        0.21908475159698215
+      ],
+      [
+        0.18233749268360072,
+        0.1717874044412086,
+        0.17706244856240466
+      ],
+      [
+        0.1804812932950752,
+        0.2222583559168925,
+        0.20136982460598385
+      ],
+      [
+        0.20162025382343152,
+        0.22704565030146423,
+        0.21433295206244787
+      ],
+      [
+        0.18792748026671363,
+        0.2191714255564771,
+        0.20354945291159537
+      ]
+    ],
+    "source": "warp_study/cross.json, checked against the official scorer. These folds overlap earlier experiments.",
+    "kind": "matrix"
+  },
+  "12_transfer": {
+    "title": "Recognition on unfamiliar people and signs",
+    "desc": "Counts of correct predictions \u00b7 one seed \u00b7 separate reference sets",
+    "names": [
+      "Earlier Crop Sync",
+      "Earlier Crop DTW",
+      "Trim training / DTW",
+      "DTW training / DTW"
+    ],
+    "cols": [
+      "Signer / 233",
+      "Signs / 239",
+      "Shift signer",
+      "Shift signs"
+    ],
+    "data": [
+      [
+        67,
+        39,
+        64,
+        42
+      ],
+      [
+        69,
+        43,
+        67,
+        42
+      ],
+      [
+        73,
+        45,
+        70,
+        45
+      ],
+      [
+        71,
+        43,
+        67,
+        42
+      ]
+    ],
+    "source": "warp_study/summary.json. Both signer columns use 233 clips. Both sign columns use 239.",
+    "kind": "counts"
+  },
+  "13_uncertainty": {
+    "title": "How certain is the gain over earlier systems?",
+    "desc": "Cross minus comparator \u00b7 five folds \u00b7 95% paired bootstrap intervals",
+    "names": [
+      "Clean vs Crop Sync",
+      "Clean vs Crop DTW",
+      "Shift vs Crop Sync",
+      "Shift vs Crop DTW"
+    ],
+    "cols": [
+      "Change",
+      "Lower",
+      "Upper"
+    ],
+    "data": [
+      [
+        0.0032516429017781234,
+        -0.0031996142711557423,
+        0.009451905690148716
+      ],
+      [
+        0.0030514545749224797,
+        -0.000696537851572402,
+        0.0066004184704793875
+      ],
+      [
+        -0.00012081921220427616,
+        -0.007378553783465966,
+        0.006679083976312736
+      ],
+      [
+        0.002757033813413967,
+        -0.0015518027814351053,
+        0.0071768934610076515
+      ]
+    ],
+    "source": "warp_study/cross.json. Each interval uses 2,000 paired resamples. Selection uncertainty is excluded.",
+    "kind": "ci"
+  },
+  "14_history": {
+    "title": "How local scores evolved",
+    "desc": "Combined scores \u00b7 five-fold comparisons omit the legacy BiLSTM throughout",
+    "names": [
+      "Agreement",
+      "Shared rank",
+      "Ordered",
+      "Switch",
+      "Length",
+      "Density",
+      "Pose Core",
+      "Crop Sync",
+      "Crop DTW",
+      "Cross"
+    ],
+    "cols": [
+      "Five folds"
+    ],
+    "data": [
+      [
+        0.17472428421221134
+      ],
+      [
+        0.17761896801805174
+      ],
+      [
+        0.1800354171363798
+      ],
+      [
+        0.1856937063718489
+      ],
+      [
+        0.19685680072257766
+      ],
+      [
+        0.20028951308343912
+      ],
+      [
+        0.19929518383978723
+      ],
+      [
+        0.20029781000981725
+      ],
+      [
+        0.2004979983366729
+      ],
+      [
+        0.20354945291159537
+      ]
+    ],
+    "source": "review_1628/inventory.json, warp_study/summary.json and cross.json. Several changes separate stages.",
+    "kind": "bar"
+  },
+  "15_blends": {
+    "title": "Blending the earlier networks",
+    "desc": "Combined local results \u00b7 shares refer to Core and Retrained",
+    "names": [
+      "Core",
+      "75% / 25%",
+      "50% / 50%",
+      "25% / 75%",
+      "Retrained",
+      "50% / 50% + crop"
+    ],
+    "cols": [
+      "Clean CV",
+      "Shifted CV",
+      "Replay",
+      "Shifted replay"
+    ],
+    "data": [
+      [
+        0.19929518383978723,
+        0.19937987505466456,
+        0.18024803123421826,
+        0.18381011370674077
+      ],
+      [
+        0.20048542153458543,
+        0.19999736699259468,
+        0.18483398251648564,
+        0.18412646654142767
+      ],
+      [
+        0.1983485488863741,
+        0.1982785533780901,
+        0.19417122264713077,
+        0.18753590770117512
+      ],
+      [
+        0.19616301156119031,
+        0.19236901735463915,
+        0.197831493064179,
+        0.19243538359499127
+      ],
+      [
+        0.19537049689831132,
+        0.19228571293793953,
+        0.19108302678305816,
+        0.19283420500364457
+      ],
+      [
+        0.19948430686853458,
+        0.19866401831956088,
+        0.19459453529884208,
+        0.1886236949848815
+      ]
+    ],
+    "source": "hold_study/scores.json. Core already includes retrained components.",
+    "kind": "matrix"
+  },
+  "16_curves": {
+    "title": "Longer training had different effects by track",
+    "desc": "Local validation at fixed updates \u00b7 earlier screening folds 0 and 1, seed 943",
+    "names": [
+      "Translation",
+      "Recognition"
+    ],
+    "cols": [
+      "Updates",
+      "Score"
+    ],
+    "data": [
+      [
+        [
+          150,
+          420,
+          750,
+          1050,
+          1350
+        ],
+        [
+          0.13714,
+          0.14721,
+          0.15067,
+          0.16308,
+          0.16265
+        ]
+      ],
+      [
+        [
+          150,
+          450,
+          900,
+          1200,
+          1500
+        ],
+        [
+          0.1624,
+          0.19171,
+          0.20036,
+          0.20772,
+          0.21088
+        ]
+      ]
+    ],
+    "source": "deep_study/comparison.md. Adaptive translator and restoration recognizer. These are screening curves.",
+    "kind": "curve"
+  }
+}

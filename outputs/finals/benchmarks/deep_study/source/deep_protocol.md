@@ -1,0 +1,8 @@
+# Forward experiment plan
+
+Locked before the new supervised fits. The datasets have been examined in earlier studies, so all evaluations are retrospective.
+
+- Screen on folds 0 and 1. Compare the mean official score on the same folds, recording intermediate learning curves. Fix the preferred recipe before looking at the new fold 2–4 predictions or replay. Refit it on all training data. Keep the final scheduled update, without per-fold early stopping.
+- On Track 2 compare a higher-resolution temporal encoder with and without a cross-batch memory of training examples. A third arm adds reconstruction of partially hidden motion. Score separately and average standardized similarities with the previous tuple system. Use the previous four-component base plus tuples for the five-fold comparison. Also show the complete BiLSTM-inclusive base where available. Stress-test the selected encoder with gallery-only reference signs from classes excluded from training.
+- On Track 1 compare direct slot models with fixed timing, multi-duration synthesis and alignment informed by movement. Use full transcripts. Investigate length separately. Compare the best direct model and a fixed equal weight combination with the previous ordered generator. Measure how much is left to gain from duration modeling by scoring with the true lengths for diagnostics only. Repeat on held-out translation signer groups.
+- Use additional seeds to measure instability. Keep recognition and translation training separate. Evaluate both tasks with the local official metric. Score the old and new combined predictions on identical IDs. Do not use test labels, identity features, external data or leaderboard feedback. Preserve the old files.

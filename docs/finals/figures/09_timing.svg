@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="688.32pt" height="374.875462pt" viewBox="0 0 688.32 374.875462" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-19T10:00:44.695519</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.8, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 374.875462 
+L 688.32 374.875462 
+L 688.32 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 251.7552 216.933952 
+L 356.2128 216.933952 
+L 356.2128 112.766656 
+L 251.7552 112.766656 
+z
+" clip-path="url(#pff4949fbb9)" style="fill: #f1fafc"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 358.8912 216.933952 
+L 463.3488 216.933952 
+L 463.3488 112.766656 
+L 358.8912 112.766656 
+z
+" clip-path="url(#pff4949fbb9)" style="fill: #f1fafc"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 466.0272 216.933952 
+L 570.4848 216.933952 
+L 570.4848 112.766656 
+L 466.0272 112.766656 
+z
+" clip-path="url(#pff4949fbb9)" style="fill: #f1fafc"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 573.1632 216.933952 
+L 677.6208 216.933952 
+L 677.6208 112.766656 
+L 573.1632 112.766656 
+z
+" clip-path="url(#pff4949fbb9)" style="fill: #00776f"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 251.7552 329.297152 
+L 356.2128 329.297152 
+L 356.2128 225.129856 
+L 251.7552 225.129856 
+z
+" clip-path="url(#pff4949fbb9)" style="fill: #00776f"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 358.8912 329.297152 
+L 463.3488 329.297152 
+L 463.3488 225.129856 
+L 358.8912 225.129856 
+z
+" clip-path="url(#pff4949fbb9)" style="fill: #00776f"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 466.0272 329.297152 
+L 570.4848 329.297152 
+L 570.4848 225.129856 
+L 466.0272 225.129856 
+z
+" clip-path="url(#pff4949fbb9)" style="fill: #00776f"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 573.1632 329.297152 
+L 677.6208 329.297152 
+L 677.6208 225.129856 
+L 573.1632 225.129856 
+z
+" clip-path="url(#pff4949fbb9)" style="fill: #f1fafc"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 10.3px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #182f45" x="303.984" y="91.68206" transform="rotate(-0 303.984 91.68206)">Fixed / clean</text>
+   </g>
+   <g id="text_2">
+    <text style="font-weight: 700; font-size: 10.3px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #182f45" x="411.12" y="91.68206" transform="rotate(-0 411.12 91.68206)">DTW / clean</text>
+   </g>
+   <g id="text_3">
+    <text style="font-weight: 700; font-size: 10.3px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #182f45" x="518.256" y="91.68206" transform="rotate(-0 518.256 91.68206)">Fixed / shift</text>
+   </g>
+   <g id="text_4">
+    <text style="font-weight: 700; font-size: 10.3px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #182f45" x="625.392" y="91.68206" transform="rotate(-0 625.392 91.68206)">DTW / shift</text>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 10.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #182f45" x="13.3776" y="167.747647" transform="rotate(-0 13.3776 167.747647)">Original timing grid</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 10.7px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #173650" x="303.984" y="167.802835" transform="rotate(-0 303.984 167.802835)">0.18031</text>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 10.7px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #173650" x="411.12" y="167.802835" transform="rotate(-0 411.12 167.802835)">0.20913</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 10.7px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #173650" x="518.256" y="167.802835" transform="rotate(-0 518.256 167.802835)">0.18060</text>
+   </g>
+   <g id="text_9">
+    <text style="font-weight: 700; font-size: 10.7px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="625.392" y="167.802835" transform="rotate(-0 625.392 167.802835)">0.20799</text>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 10.5px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #182f45" x="13.3776" y="280.110847" transform="rotate(-0 13.3776 280.110847)">Motion-trimmed query</text>
+   </g>
+   <g id="text_11">
+    <text style="font-weight: 700; font-size: 10.7px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="303.984" y="280.166035" transform="rotate(-0 303.984 280.166035)">0.18428</text>
+   </g>
+   <g id="text_12">
+    <text style="font-weight: 700; font-size: 10.7px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="411.12" y="280.166035" transform="rotate(-0 411.12 280.166035)">0.21307</text>
+   </g>
+   <g id="text_13">
+    <text style="font-weight: 700; font-size: 10.7px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="518.256" y="280.166035" transform="rotate(-0 518.256 280.166035)">0.18453</text>
+   </g>
+   <g id="text_14">
+    <text style="font-size: 10.7px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #173650" x="625.392" y="280.166035" transform="rotate(-0 625.392 280.166035)">0.20757</text>
+   </g>
+  </g>
+  <g id="text_15">
+   <text style="font-weight: 700; font-size: 17px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #182f45" x="9.36" y="22.277344" transform="rotate(-0 9.36 22.277344)">Dynamic time warping helped direct matching</text>
+  </g>
+  <g id="text_16">
+   <text style="font-size: 10.6px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #53677b" x="9.36" y="47.549344" transform="rotate(-0 9.36 47.549344)">Track 2 · same learned vectors and references · five-fold averages</text>
+  </g>
+  <g id="text_17">
+   <text style="font-size: 9px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #53677b" x="9.36" y="363.643744" transform="rotate(-0 9.36 363.643744)">Darker shading marks higher values within each column.</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pff4949fbb9">
+   <rect x="9.36" y="71.654944" width="669.6" height="264.384"/>
+  </clipPath>
+ </defs>
+</svg>

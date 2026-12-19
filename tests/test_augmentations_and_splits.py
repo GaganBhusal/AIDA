@@ -15,6 +15,7 @@ from aida_nsl.data.augmentations import (
     apply_augmentations_80,
     finger_dropout_and_mask,
     same_class_part_cutmix,
+    spatial_affine_jitter,
     temporal_windowed_warp,
 )
 from aida_nsl.data.landmarks_spec import SLICE_LHAND, SLICE_LIPS
@@ -85,3 +86,10 @@ def test_real_aida_dataset_and_splits() -> None:
     assert batch["features"].shape[2] == 830
     assert batch["mask"].shape == batch["features"].shape[:2]
     assert batch["labels"].shape == (4,)
+
+def test_spatial_rotation_preserves_distances_and_missing_landmarks():
+    clip = np.random.default_rng(11).normal(size=(4, 80, 3)).astype(np.float32)
+    clip[:, 0] = 0
+    rotated = spatial_affine_jitter(clip, np.random.default_rng(4), max_rot_deg=30, scale_range=0)
+    np.testing.assert_allclose(np.linalg.norm(rotated, axis=-1), np.linalg.norm(clip, axis=-1), atol=1e-6)
+    assert not rotated[:, 0].any()

@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="684.72pt" height="351.230944pt" viewBox="0 0 684.72 351.230944" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-19T10:00:42.766308</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.8, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 351.230944 
+L 684.72 351.230944 
+L 684.72 -0 
+L 0 -0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 12.96 157.595296 
+L 467.918007 157.595296 
+L 467.918007 117.937696 
+L 12.96 117.937696 
+z
+" clip-path="url(#p96a462b916)" style="fill: #173650; stroke: #173650; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 467.918007 157.595296 
+L 675.36 157.595296 
+L 675.36 117.937696 
+L 467.918007 117.937696 
+z
+" clip-path="url(#p96a462b916)" style="fill: #00776f; stroke: #00776f; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 12.96 242.198176 
+L 600.18777 242.198176 
+L 600.18777 202.540576 
+L 12.96 202.540576 
+z
+" clip-path="url(#p96a462b916)" style="fill: #173650; stroke: #173650; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 600.18777 242.198176 
+L 675.36 242.198176 
+L 675.36 202.540576 
+L 600.18777 202.540576 
+z
+" clip-path="url(#p96a462b916)" style="fill: #00776f; stroke: #00776f; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 12.96 326.801056 
+L 303.578182 326.801056 
+L 303.578182 287.143456 
+L 12.96 287.143456 
+z
+" clip-path="url(#p96a462b916)" style="fill: #173650; stroke: #173650; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 303.578182 326.801056 
+L 675.36 326.801056 
+L 675.36 287.143456 
+L 303.578182 287.143456 
+z
+" clip-path="url(#p96a462b916)" style="fill: #00776f; stroke: #00776f; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #182f45" x="12.96" y="107.362336" transform="rotate(-0 12.96 107.362336)">Sentences by signer</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #182f45" x="675.36" y="107.362336" transform="rotate(-0 675.36 107.362336)">Largest signer  193   /   Other signers  88</text>
+   </g>
+   <g id="text_3">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="240.439004" y="140.801808" transform="rotate(-0 240.439004 140.801808)">68.7%</text>
+   </g>
+   <g id="text_4">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="571.639004" y="140.801808" transform="rotate(-0 571.639004 140.801808)">31.3%</text>
+   </g>
+   <g id="text_5">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #182f45" x="12.96" y="191.965216" transform="rotate(-0 12.96 191.965216)">Labels by examples</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #182f45" x="675.36" y="191.965216" transform="rotate(-0 675.36 191.965216)">One example  1,328   /   Repeated  170</text>
+   </g>
+   <g id="text_7">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="306.573885" y="225.404688" transform="rotate(-0 306.573885 225.404688)">88.7%</text>
+   </g>
+   <g id="text_8">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="637.773885" y="225.404688" transform="rotate(-0 637.773885 225.404688)">11.3%</text>
+   </g>
+   <g id="text_9">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #182f45" x="12.96" y="276.568096" transform="rotate(-0 12.96 276.568096)">Held-out word tokens</text>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 10px; font-family: 'DejaVu Sans'; text-anchor: end; fill: #182f45" x="675.36" y="276.568096" transform="rotate(-0 675.36 276.568096)">Missing from fold sentences  555   /   Seen in fold sentences  710</text>
+   </g>
+   <g id="text_11">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="158.269091" y="310.007568" transform="rotate(-0 158.269091 310.007568)">43.9%</text>
+   </g>
+   <g id="text_12">
+    <text style="font-weight: 700; font-size: 11px; font-family: 'DejaVu Sans'; text-anchor: middle; fill: #ffffff" x="489.469091" y="310.007568" transform="rotate(-0 489.469091 310.007568)">56.1%</text>
+   </g>
+  </g>
+  <g id="text_13">
+   <text style="font-weight: 700; font-size: 17px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #182f45" x="9.36" y="22.277344" transform="rotate(-0 9.36 22.277344)">How much training support was available?</text>
+  </g>
+  <g id="text_14">
+   <text style="font-size: 10.6px; font-family: 'DejaVu Sans'; text-anchor: start; fill: #53677b" x="9.36" y="47.549344" transform="rotate(-0 9.36 47.549344)">Count and share of each population · training data only</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p96a462b916">
+   <rect x="12.96" y="77.486944" width="662.4" height="264.384"/>
+  </clipPath>
+ </defs>
+</svg>

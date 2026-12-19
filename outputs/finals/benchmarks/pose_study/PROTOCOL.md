@@ -1,0 +1,8 @@
+# Coordinate study protocol
+
+This is retrospective. The previous studies used these folds. Geometry of unlabeled inputs motivated this study. No test label or identity enters a predictor.
+
+1. Evaluate four inputs at seed 943 on folds 0 and 1. Level aligns wrist depth and shoulders. Jitter adds independently simulated, realigned clips during training. Smooth adds spike suppression, extra filtering and pooled palm scale to Jitter. Anchor uses that filtering with face-relative hand paths in place of the pose inputs to the network.
+2. Retain the previous architectures and schedules. Translation uses 1350 steps and the existing fold-specific duration distribution. Recognition uses 1500 steps, the same reference gallery and the existing reference-density correction. Compare the average of clean and simulated scores with equal weight. The synthetic stress queries are never used to train a model on its evaluation fold. References stay clean. The training corruption and validation corruption use disjoint seeds.
+3. Lock each track separately on the first two folds, then run the selected inputs with seeds 943 and 287 on all five folds, the former semifinal replay and all data. Run additional single-seed signer and class exclusions. Compare to the same frozen earlier neural checkpoints with and without alignment. Include equal-weight blends. Old complete ensemble scores are historical controls where available.
+4. Report paired intervals and actual failures. Reproduce any preferred test predictions, validate sample format and keep all files local. The simulated score does not estimate a hidden score. A corrected pose discrepancy is a diagnostic, not a label.
